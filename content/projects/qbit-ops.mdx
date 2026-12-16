@@ -1,0 +1,92 @@
+---
+title: 'qbit-ops'
+description: 'Un CLI/TUI développé pour aider à la gestion d’une instance qBittorrent sans écraser l’intégralité de sa seedbox.'
+publishedAt: '2026-08-02'
+stack: ['Python', 'Typer', 'Rich', 'Textual', 'Poetry']
+type: 'open-source'
+status: 'maintained'
+releaseProject: 'qbit-ops'
+link: 'https://github.com/LECOQQ/qbit-ops'
+applicationCategory: 'DeveloperApplication'
+operatingSystem: 'Linux, macOS'
+cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
+coverAlt: 'Le TUI de qbit-ops ouvert sur un ordinateur portable : transferts, trackers et état de la session.'
+featured: true
+spotlight: true
+indicators:
+  - label: 'Distribution'
+    value: '3'
+    detail: 'PyPI · Homebrew · Docker'
+  - label: 'Projet bâti dessus'
+    value: '1'
+    detail: 'Waitarr'
+relatedPosts: ['one-torrent-is-fine-fifty-is-too-many']
+mentions:
+  - label: 'Repéré par selfh.st'
+    href: 'https://selfh.st/weekly/2026-08-07/'
+  - label: 'Dans le wiki de qBittorrent'
+    href: 'https://github.com/qbittorrent/qBittorrent/wiki/List-of-unofficial-WebAPI-clients'
+logo:
+  src: '/images/projects/qbit-ops/qbit-ops-mascot.webp'
+  alt: 'La mascotte de qbit-ops : le logo de qBittorrent en casque de chantier, pouce levé, un terminal sous le bras.'
+demo:
+  src: '/videos/projects/qbit-ops/qbit-ops-demo.mp4'
+  poster: '/images/projects/qbit-ops/qbit-ops-demo-poster.webp'
+  alt: 'Démo animée : un transfert en cours, un filtre appliqué, puis un aperçu de pause groupée abandonné sans rien modifier.'
+why: |
+  Un homelab finit toujours par héberger un qBittorrent, puis des centaines de torrents.
+  Une plateforme ferme : il faut changer un tracker partout.
+  Une passkey change : il faut la remplacer à la chaîne.
+  Un script de ménage déraille : la bibliothèque entière disparaît.
+whyAnswer: 'qbit-ops est ma réponse à ces problèmes.'
+decisionsIntro: 'Avant tout, un outil qu’on a envie d’utiliser.'
+decisions:
+  - title: 'Dry-run par défaut'
+    body: 'Toute commande mutative tourne d’abord à blanc : on vérifie ce qu’elle ferait, puis on la lance pour de bon. Un geste de plus, un homelab de sauvé.'
+    image:
+      src: '/images/projects/qbit-ops/preview.webp'
+      alt: 'Aperçu figé d’une action groupée : cinq torrents sélectionnés, quatre à mettre en pause, un déjà arrêté et donc ignoré.'
+  - title: 'Une friction à la mesure du risque'
+    body: 'Mettre cent torrents en pause passe sans question ; remplacer une passkey ou supprimer exige une confirmation. Garder son attention pour les décisions qui comptent.'
+    image:
+      src: '/images/projects/qbit-ops/details.webp'
+      alt: 'Détail d’un torrent, trackers inclus, avec l’état d’annonce de chaque adresse.'
+  - title: 'Un CLI pour automatiser'
+    body: 'Chaque action existe en ligne de commande, avec des sorties JSON et des codes de retour fiables. Tout est là pour que vous inventiez la suite.'
+    terminal:
+      - '# Repérer, vérifier, puis agir'
+      - '$ qbit-ops torrents list --tracker-health critical --format json'
+      - '$ qbit-ops torrents pause --category sonarr'
+      - '$ qbit-ops torrents pause --category sonarr --no-dry-run'
+  - title: 'Une ligne de commande n’a pas à être laide'
+    body: 'Une interface dans le terminal montre toute la bibliothèque d’un coup d’œil et se pilote au clavier, sans quitter la ligne de commande.'
+    image:
+      src: '/images/projects/qbit-ops/overview.webp'
+      alt: 'Vue d’ensemble : débit du transfert seconde par seconde, répartition par tracker et état de la session.'
+  - title: 'Prêt pour les agents'
+    body: 'Un serveur MCP expérimental permet à vos agents d’interagir avec votre bibliothèque. Parce que parler à son serveur devrait être aussi simple qu’une conversation.'
+    visual:
+      kind: 'agents'
+      server: 'qbit-ops-mcp'
+      tools:
+        [
+          'find_torrents',
+          'aggregate_stats',
+          'inspect_torrent',
+          'explain_torrent',
+        ]
+      alt: 'La mascotte de qbit-ops au centre, reliée à Claude, Codex, Cursor et Grok par les outils de son serveur MCP.'
+highlights:
+  - label: 'Au quotidien'
+    title: 'Pensé pour durer'
+    body: 'Une interface qu’on a plaisir à ouvrir, fluide en toutes circonstances, et qui se branche partout.'
+  - label: 'Architecture'
+    title: 'Pensé en modules'
+    body: 'Le cœur qui parle à qBittorrent d’un côté, les interfaces de l’autre : chaque brique se branche là où vous en avez besoin. Il ne reste qu’à jouer avec.'
+  - label: 'IA'
+    title: 'Construit via l’agentique'
+    body: 'Des agents, de bout en bout. Tout a été pensé pour eux : architecture, tests, documentation. Une nouvelle façon de travailler.'
+  - label: 'Produit'
+    title: 'Un logiciel n’est pas que du code'
+    body: 'Le plus dur était ailleurs : trouver les douleurs des communautés self-hosting, distribuer l’application et répondre aux attentes des utilisateurs.'
+---

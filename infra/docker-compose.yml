@@ -1,0 +1,12 @@
+name: portfolio
+
+services:
+  portfolio:
+    image: ${PORTFOLIO_IMAGE:-portfolio:local}
+    ports:
+      - '${BIND_ADDRESS:-127.0.0.1}:${DEPLOY_PORT:-3009}:80'
+    environment:
+      - UMAMI_ORIGIN=${UMAMI_ORIGIN:-https://analytics.example.com}
+    volumes:
+      - ./stats/data:/usr/share/nginx/stats:ro
+    restart: unless-stopped

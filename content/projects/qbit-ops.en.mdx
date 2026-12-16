@@ -1,0 +1,92 @@
+---
+title: 'qbit-ops'
+description: 'A CLI/TUI built to help you run a qBittorrent instance without wiping out your whole seedbox.'
+publishedAt: '2026-08-02'
+stack: ['Python', 'Typer', 'Rich', 'Textual', 'Poetry']
+type: 'open-source'
+status: 'maintained'
+releaseProject: 'qbit-ops'
+link: 'https://github.com/LECOQQ/qbit-ops'
+applicationCategory: 'DeveloperApplication'
+operatingSystem: 'Linux, macOS'
+cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
+coverAlt: 'The qbit-ops TUI open on a laptop: transfers, trackers and session state.'
+featured: true
+spotlight: true
+indicators:
+  - label: 'Distribution'
+    value: '3'
+    detail: 'PyPI · Homebrew · Docker'
+  - label: 'Project built on it'
+    value: '1'
+    detail: 'Waitarr'
+relatedPosts: ['one-torrent-is-fine-fifty-is-too-many']
+mentions:
+  - label: 'Featured by selfh.st'
+    href: 'https://selfh.st/weekly/2026-08-07/'
+  - label: 'In the qBittorrent wiki'
+    href: 'https://github.com/qbittorrent/qBittorrent/wiki/List-of-unofficial-WebAPI-clients'
+logo:
+  src: '/images/projects/qbit-ops/qbit-ops-mascot.webp'
+  alt: 'The qbit-ops mascot: the qBittorrent logo in a hard hat, thumbs up, a terminal under its arm.'
+demo:
+  src: '/videos/projects/qbit-ops/qbit-ops-demo.mp4'
+  poster: '/images/projects/qbit-ops/qbit-ops-demo-poster.webp'
+  alt: 'Animated demo: a transfer running, a filter applied, then a bulk pause preview dismissed without changing anything.'
+why: |
+  Every homelab ends up hosting a qBittorrent, then hundreds of torrents.
+  A site shuts down: its tracker has to change everywhere.
+  A passkey changes: it has to be replaced, torrent after torrent.
+  A cleanup script goes off the rails: the whole library is gone.
+whyAnswer: 'qbit-ops is my answer to these problems.'
+decisionsIntro: 'Above all, a tool you want to use.'
+decisions:
+  - title: 'Dry run by default'
+    body: 'Every command that changes something runs dry first: you check what it would do, then run it for real. One more step, one homelab saved.'
+    image:
+      src: '/images/projects/qbit-ops/preview.webp'
+      alt: 'Frozen preview of a bulk action: five torrents selected, four to pause, one already stopped and so skipped.'
+  - title: 'Friction that matches the risk'
+    body: 'Pausing a hundred torrents goes through without a question; replacing a passkey or deleting asks for a confirmation. Save your attention for the decisions that matter.'
+    image:
+      src: '/images/projects/qbit-ops/details.webp'
+      alt: 'A torrent in detail, trackers included, with the announce status of each address.'
+  - title: 'A CLI to automate'
+    body: 'Every action exists on the command line, with JSON output and reliable exit codes. Everything is there for you to invent what comes next.'
+    terminal:
+      - '# Spot, check, then act'
+      - '$ qbit-ops torrents list --tracker-health critical --format json'
+      - '$ qbit-ops torrents pause --category sonarr'
+      - '$ qbit-ops torrents pause --category sonarr --no-dry-run'
+  - title: 'A command line doesn’t have to be ugly'
+    body: 'A terminal interface shows the whole library at a glance and is driven from the keyboard, without leaving the command line.'
+    image:
+      src: '/images/projects/qbit-ops/overview.webp'
+      alt: 'Overview: transfer speed second by second, split by tracker, and session state.'
+  - title: 'Ready for agents'
+    body: 'An experimental MCP server lets your agents work with your library. Because talking to your server should be as simple as a conversation.'
+    visual:
+      kind: 'agents'
+      server: 'qbit-ops-mcp'
+      tools:
+        [
+          'find_torrents',
+          'aggregate_stats',
+          'inspect_torrent',
+          'explain_torrent',
+        ]
+      alt: 'The qbit-ops mascot in the middle, linked to Claude, Codex, Cursor and Grok by the tools of its MCP server.'
+highlights:
+  - label: 'Day to day'
+    title: 'Built to last'
+    body: 'An interface you enjoy opening, smooth in every situation, and that plugs in anywhere.'
+  - label: 'Architecture'
+    title: 'Built in modules'
+    body: 'The core that talks to qBittorrent on one side, the interfaces on the other: each brick plugs in wherever you need it. All that’s left is to play with it.'
+  - label: 'AI'
+    title: 'Built the agentic way'
+    body: 'Agents, end to end. Everything was designed for them: architecture, tests, documentation. A new way of working.'
+  - label: 'Product'
+    title: 'Software is more than code'
+    body: 'The hard part was elsewhere: finding the pain points of the self-hosting communities, shipping the app and meeting what its users expect.'
+---

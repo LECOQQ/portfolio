@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+
+# Logs
+*.log
+
+# Python bytecode
+__pycache__/
+# Node.js dependencies
+node_modules/
+.pnpm-store/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+public/images/generated/
+public/stats/
+
+# Production build
+build/
+dist/
+infra/release.json
+infra/stats/data/
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache
+playwright/.auth
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Misc
+.vercel
+*.pem

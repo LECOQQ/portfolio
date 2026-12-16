@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --color-site-background: #202220;
+  --color-site-foreground: #f2efe9;
+  --color-site-accent: #b4bc72;
+  --color-site-label: #a6ad78;
+  --color-site-muted: #8f938f;
+  --color-sage: #89b98a;
+  --color-ochre: #cba36d;
+  --color-terracotta: #db9887;
+  --color-slate: #7db1dd;
+  --color-rose: #d894a8;
+  --color-lavender: #a5a4df;
+  --color-teal: #65bcb7;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-identity: var(--font-montserrat);
+  --font-mono: var(--font-fira-code);
+}
+
+/* Metric-matched stand-in for Montserrat until the font file arrives. */
+@font-face {
+  font-family: montserratFallback;
+  src: local('Arial');
+  ascent-override: 85.79%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
+  size-adjust: 112.83%;
+}
+
+/**
+ * Typographic wrapping, applied once for the whole site rather than class by
+ * class. The two locales carry different glyph widths, so the same headline
+ * can fit on one line in French and wrap in English even at identical
+ * character counts. `balance` cannot prevent that wrap, but it makes the
+ * result read as deliberate in either language instead of leaving a single
+ * orphaned word; `pretty` does the same for body copy.
+ *
+ * Both degrade to normal wrapping where unsupported, and browsers stop
+ * balancing past a handful of lines, so long prose is unaffected.
+ *
+ * These defaults sit in the base layer: unlayered, they would beat every
+ * Tailwind utility, and a `text-balance` on one element would be ignored.
+ */
+@layer base {
+  :where(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+  }
+
+  :where(p, li, figcaption, blockquote) {
+    text-wrap: pretty;
+  }
+
+  /**
+   * A content title that carries an authored line break decides its own
+   * wrapping: balancing it would move the break the author chose.
+   */
+  :where([class~='whitespace-pre-line']) {
+    text-wrap: initial;
+  }
+
+  /**
+   * Quotation marks follow the language of the text: guillemets with narrow
+   * no-break spaces in French, curly quotes in English. The MDX primitives
+   * draw them with open-quote and close-quote.
+   */
+  :where(:lang(fr)) {
+    quotes: '«\202F' '\202F»' '“' '”';
+  }
+
+  :where(:lang(en)) {
+    quotes: '“' '”' '‘' '’';
+  }
+}
+
+/**
+ * Disclosure in articles (<details>, <summary>): authors write it as HTML,
+ * which MDX keeps as is instead of routing it through mdx-components.tsx, so
+ * its look lives here. Closed, its text stays in the browser's find in page,
+ * which opens it on a match. Unlayered on purpose: these rules must win over
+ * the paragraph margins of Tailwind Typography inside the disclosure, and
+ * their selectors only reach an article.
+ */
+.prose details {
+  margin-block: 1.5rem;
+  border: 1px solid
+    color-mix(in srgb, var(--color-site-foreground) 10%, transparent);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.prose details > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-identity);
+  font-weight: 500;
+  color: var(--color-site-foreground);
+}
+
+.prose details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details > summary::before {
+  /* Decorative: the empty alternative keeps the chevron out of the summary's
+     accessible name; a browser without the syntax keeps the first value. */
+  content: '\203A';
+  content: '\203A' / '';
+  color: color-mix(in srgb, var(--color-site-foreground) 55%, transparent);
+  transition: rotate 0.2s ease-out;
+}
+
+/* The skip link moves focus to the page's main region, which is not a control:
+   no ring around the whole page. */
+main[tabindex='-1']:focus {
+  outline: none;
+}
+
+.prose details > summary:focus-visible {
+  outline: 2px solid
+    color-mix(in srgb, var(--color-site-accent) 40%, transparent);
+  outline-offset: 4px;
+}
+
+.prose details[open] > summary {
+  margin-block-end: 0.75rem;
+}
+
+.prose details[open] > summary::before {
+  rotate: 90deg;
+}
+
+.prose details > :last-child {
+  margin-block-end: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose details > summary::before {
+    transition: none;
+  }
+}
+
+/**
+ * Tailwind Typography only governs vertical rhythm, lists, paragraphs and
+ * tables here. Links, code and blockquotes are fully owned by the MDX
+ * primitives (components/mdx/*), so their --tw-prose-* variables are
+ * intentionally left untouched to avoid styling the same element twice.
+ */
+@utility prose {
+  --tw-prose-body: color-mix(
+    in srgb,
+    var(--color-site-foreground) 72%,
+    transparent
+  );
+  --tw-prose-headings: var(--color-site-foreground);
+  --tw-prose-bold: var(--color-site-foreground);
+  --tw-prose-bullets: color-mix(
+    in srgb,
+    var(--color-site-foreground) 45%,
+    transparent
+  );
+  --tw-prose-counters: color-mix(
+    in srgb,
+    var(--color-site-foreground) 45%,
+    transparent
+  );
+  --tw-prose-hr: color-mix(
+    in srgb,
+    var(--color-site-foreground) 15%,
+    transparent
+  );
+  --tw-prose-td-borders: color-mix(
+    in srgb,
+    var(--color-site-foreground) 15%,
+    transparent
+  );
+  --tw-prose-th-borders: color-mix(
+    in srgb,
+    var(--color-site-foreground) 25%,
+    transparent
+  );
+}

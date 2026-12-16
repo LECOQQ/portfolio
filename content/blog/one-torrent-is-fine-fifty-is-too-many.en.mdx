@@ -1,0 +1,226 @@
+---
+title: |-
+  One torrent is fine.
+  Fifty is too many.
+description: 'Why I decided to build qbit-ops, a safe-by-default CLI/TUI/MCP to put an end to maintaining my qBittorrent instance.'
+publishedAt: '2026-08-24'
+tags: ['qBittorrent', 'python', 'cli', 'tui', 'homelab']
+type: 'field-report'
+cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
+coverAlt: 'The qbit-ops TUI open on a laptop: transfers, trackers and session state.'
+---
+
+Peer-to-peer file sharing has been around for decades, and one protocol won out over all the others: [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent). Open-source communities have always used it to distribute what no single server could carry - and every self-respecting homelab ends up hosting a piece of it.
+
+For a file to circulate, you need a `.torrent`: a map of the content, telling each peer which pieces to ask for and how to check that they are intact. That map carries several things, among them an announce address - a tracker, _ie_ the server that introduces peers to one another. And that address is hardcoded into the file, then copied into the client. It stays valid for exactly as long as someone keeps paying for the server at the other end.
+
+When that address disappears - because a site shuts down, because it merges with another, because it is reborn elsewhere under a different name - the library survives. The files are still on disk, the peers have not vanished, and everything is ready to pick up again as soon as the torrents point to the right place.
+On paper, it is very easy: a simple URL rewrite inside the file.
+
+## Rewriting one URL across 1,000 torrents: it looked easy, and it is still hell
+
+Over the past two years, the French-speaking private scene has gone through a
+brutal reshuffle: shutdowns - a breach, a developer vanishing into thin air, funding drying up - openings to compensate, mergers
+between communities hosting the same content.
+Nothing exceptional in principle: this is the normal life of infrastructure held together by volunteers doing their best in a thankless ecosystem. What changes is the pace.
+
+Every event of that kind produces the same work:
+
+- a tracker shuts down, and its successor has to be **added** to the torrents
+  concerned so the content keeps seeding;
+- two trackers merge, and the **passkeys have to be merged**: the old one is
+  useless, the new one has to be applied everywhere;
+- a tracker changes address, and the old one has to be **replaced** by the new
+  one without touching the torrents that never used it.
+
+Three different operations, each on a different subset of a library that
+holds more than a thousand.
+
+<KeyFigure value="1,000+" unit="torrents">
+  One library, three operations, a different subset every time.
+</KeyFigure>
+
+<KeyTakeaways>
+  The difficulty does not come from the number of torrents itself. It comes from
+  the mental cost of selecting the right ones, understanding their state and
+  making sure a bulk action will not overshoot its scope.
+</KeyTakeaways>
+
+## The two ways of doing it, and what they cost
+
+The first one is the client's web interface. It works, it is safe, and it
+handles **one torrent at a time**.
+It is a management tool, not a migration tool: the notion of "every torrent
+announcing to this address" simply does not exist in it. On three hundred torrents,
+that is an afternoon of clicking, with its share of possible mistakes.
+
+The smarter among us then figure they can write - or find online - a script that does it. In principle, it works. In practice, my experience was something else entirely.
+
+## The nasty surprise
+
+After yet another twist in the French scene, I had to run a tracker replacement. The intent was to add the successor of a dying tracker so that service would carry on smoothly. The result of the script I wrote at 1:30 in the morning? The old tracker fully replaced by the new one, across the whole selection, passkey included.
+
+So there I was, in the middle of the night, having to recover the old passkey, then rebuild by hand, torrent by torrent, what had been overwritten in a second.
+Nothing was permanently lost - apart from the time spent - but nothing had warned me, nothing had protected me. And that is when I realised there was a problem to solve for the next times I would need it.
+
+<KeyTakeaways>
+  The problem was not that the script got it wrong: it did exactly what I asked
+  it to do. The problem is that I had no way of seeing the gap between what I
+  wanted and what I had coded.
+</KeyTakeaways>
+
+## A hunch: never again!
+
+That is where `qbit-ops` came from. Not from wanting a tool: from wanting a guardrail.
+
+Then something else I had not anticipated: to stop reasoning per _torrent_ and start reasoning per _set_. A tracker dying does not touch one file, it touches three hundred: the right unit of work was therefore never the torrent.
+
+And above all, above all, I wanted to be able to come back six months later and find something coherent, straight away.
+
+From there, a single principle everything else follows from: **every command
+that changes something runs as a simulation by default.** It walks the
+library, it prints exactly what it would change, and it stops there. For it to
+act, you have to confirm it explicitly.
+
+> [!NOTE]
+> The addresses and counters in this article are examples. The **shape** of the
+> output, however, is the one the tool produces.
+
+<Terminal
+  command="qbit-ops torrents delete --ratio-min 2 --seeded-for 90d --exclude-tag keep"
+  output={`action    delete
+selector  filter
+value     exclude-tag=keep, ratio>=2.0, seeding-time>=7776000
+scanned   1200
+matched   380
+modified  380
+skipped   0
+with_data False
+status    PREVIEW (dry-run)`}
+/>
+
+What we see here is a bulk deletion: nothing is deleted.
+You read `380`, you decide whether that number looks like what you expected by asking for the selection, and **it is exactly that sample** qbit-ops
+will run on when you add `--no-dry-run`. Not a new analysis,
+not a new walk: the plan is frozen at preview time.
+
+That distinction sounds minor. It is not: a tool that rescans at apply time
+can act on a set different from the one it showed you. Here you are looking plainly at what is about to happen: no surprise.
+
+## The three operations, kept apart
+
+The lesson from my misadventure comes down to a distinction the web interface
+does not make, and that most scripts do not make either: **adding a tracker
+does not mean replacing a tracker.**
+
+They are two different commands, carrying two different names, because mixing
+them up costs a passkey - and the time spent restoring it torrent after torrent (which is not nothing!).
+
+<Terminal
+  command={`qbit-ops trackers add-if-present \\
+  --source "torrent.ubuntu.com" \\
+  --target "https://ipv6.torrent.ubuntu.com/announce/{passkey}" \\
+  --passkey-stdin`}
+  output={`scanned            1200
+matched            1200
+matched_source      150
+already_had_target    0
+modified            150
+status              PREVIEW (dry-run)`}
+/>
+
+`add-if-present` puts the second tracker **alongside** the first, on the
+torrents that carry the first one and only those. Both announce in parallel.
+Nothing stops seeding while the old host decides its fate - and if you got it
+wrong, nothing was lost.
+
+Two details of the command matter more than the rest.
+
+`--source` is **a host**, not a full announce address. It therefore holds no
+passkey: identifying a tracker never needed the secret that authenticates you
+to it.
+
+`--target`, on the other hand, must be the whole URL, because it is written
+into the torrent as is. The `{passkey}` marks where the secret goes; its
+value arrives through `stdin`, never as an argument. Otherwise an argument is readable by
+any process on the machine, widening the attack surface and potentially weakening your instance's security.
+
+<Terminal
+  command={`qbit-ops trackers replace \\
+  --source "torrent.ubuntu.com" \\
+  --target "https://ipv6.torrent.ubuntu.com/announce/{passkey}" \\
+  --passkey-stdin`}
+  output={`scanned            1200
+matched            1200
+matched_source      150
+already_had_target    0
+modified            150
+replaced_urls       150
+removed_urls          0
+status              PREVIEW (dry-run)`}
+/>
+
+With `replace`, two more fields are rendered:
+`replaced_urls` and `removed_urls`. That is what lets you check for, and avoid, any unwanted removal.
+
+That asymmetry is exactly what my misadventure cost me. Reading it before
+applying, rather than discovering it afterwards, is all I was asking of a
+tool.
+
+And to remove a tracker for good, no secret is needed at all:
+
+<Terminal
+  command={`qbit-ops trackers remove --tracker "torrent.ubuntu.com"`}
+  output={`scanned         1200
+matched         1200
+matched_tracker  150
+modified        150
+removed_urls    150
+status          PREVIEW (dry-run)`}
+/>
+
+And that is it!
+
+## But trackers were not the only problem...
+
+The second use case came in parallel and is of a completely different nature:
+I wanted to **stop seeding when I need my machine**. Compiling, transcoding,
+gaming - anything that would rather have the bandwidth and the disk to itself.
+
+<Terminal
+  command="qbit-ops torrents pause --category sonarr"
+  output={`action   pause
+selector filter
+value    category=sonarr
+scanned  1200
+matched  240
+modified 240
+skipped  0
+status   PREVIEW (dry-run)`}
+/>
+
+This is no longer migration and maintenance, this is automation: a command
+you drop into a script, that you trigger on an event, and whose machine output you
+read rather than the table. Every command that modifies something returns a
+structured result, precisely for that.
+
+That need is what changed what the tool had to be:
+
+- a command used by hand can afford to be chatty - a command called by a script cannot.
+- being able to select torrents precisely and automatically, in order to apply bulk actions to them, became essential.
+
+## What I did not solve
+
+The tool guesses nothing. It does not know which tracker merged with which
+other one. It will not go and fetch your new passkey. It will never decide on
+your behalf that an address is dead.
+It does precisely one thing: apply a decision you have made, to exactly the
+torrents you designated, after showing you which ones.
+
+That is deliberate. The day I lost a passkey, what I was missing was not
+automation. It was the step before.
+
+---
+
+`qbit-ops` is free software, written in Python, and installs with a single command whatever your setup (Docker, Python, Brew).
+The code and the documentation are on [GitHub](https://github.com/LECOQQ/qbit-ops).

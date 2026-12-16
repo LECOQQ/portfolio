@@ -1,0 +1,260 @@
+[
+  {
+    "id": "github:LECOQQ/Waitarr:v0.4.1",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🎬 Rolling"
+    },
+    "description": {
+      "fr-FR": "Le ralentissement démarre dès qu’un flux commence, même pendant la mise en mémoire tampon, et lâche une session inactive.",
+      "en-US": "Throttling starts as soon as a stream does, even while the client buffers, and lets go of a session gone idle."
+    },
+    "publishedAt": "2026-12-09T12:34:05Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.4.1",
+    "version": "v0.4.1"
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.4.0",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🎥 Steadicam"
+    },
+    "description": {
+      "fr-FR": "Waitarr tient bon et reste dans ses délais quand un service flanche, et ralentit dès qu’un flux se prépare.",
+      "en-US": "Waitarr stays up and within its time bounds when a service misbehaves, and throttles while a stream is still being prepared."
+    },
+    "publishedAt": "2026-12-07T17:34:02Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.4.0",
+    "version": "v0.4.0"
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.3.1",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🔐 Sealed Take"
+    },
+    "description": {
+      "fr-FR": "Les identifiants de qBittorrent restent en HTTPS, et une connexion muette ne bloque plus un fil d’exécution.",
+      "en-US": "qBittorrent credentials stay on HTTPS, and a silent connection no longer holds a thread forever."
+    },
+    "publishedAt": "2026-12-07T11:07:43Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.3.1",
+    "version": "v0.3.1"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.7.2",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🔒 Staying on HTTPS"
+    },
+    "description": {
+      "fr-FR": "Une adresse https:// reste en HTTPS, toujours, et le mot de passe ne s’affiche plus dans les erreurs.",
+      "en-US": "An https:// address now means HTTPS, every time, and the password stays out of error messages."
+    },
+    "publishedAt": "2026-12-07T10:54:15Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.7.2",
+    "version": "v0.7.2"
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.3.0",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🔒 Closed Set"
+    },
+    "description": {
+      "fr-FR": "Une relecture complète du code : une page de santé qui garde les spectateurs privés, des réglages à un seul sens & un moteur plus stable.",
+      "en-US": "A full review of the code: a health page that keeps viewers private, settings with one meaning each & a steadier engine."
+    },
+    "publishedAt": "2026-11-27T11:57:12Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.3.0",
+    "version": "v0.3.0"
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.2.0",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🤫 Quiet on Set"
+    },
+    "description": {
+      "fr-FR": "Pendant un film, les tâches lourdes de Jellyfin attendent aussi, à commencer par le scan de la bibliothèque.",
+      "en-US": "While a film plays, Jellyfin’s own heavy chores wait too, the library scan first."
+    },
+    "publishedAt": "2026-10-31T13:12:04Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.2.0",
+    "version": "v0.2.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.7.1",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🛠️ Tightening the Bolts"
+    },
+    "description": {
+      "fr-FR": "Des formules de tableur neutralisées dans l’export CSV, une analyse du code à chaque changement & des images signées.",
+      "en-US": "Spreadsheet formulas neutralised in CSV output, a code scan on every change & signed images."
+    },
+    "publishedAt": "2026-10-30T18:53:31Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.7.1",
+    "version": "v0.7.1"
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.1.1",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🛠️ Checked and Signed"
+    },
+    "description": {
+      "fr-FR": "Le même Waitarr, avec une analyse du code à chaque changement & des images qui prouvent leur origine.",
+      "en-US": "Same Waitarr, with a code scan on every change & images that prove their origin."
+    },
+    "publishedAt": "2026-10-30T18:52:05Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.1.1",
+    "version": "v0.1.1"
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.1.0",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "title": {
+      "fr-FR": "🍿 Opening Night"
+    },
+    "description": {
+      "fr-FR": "Jellyfin et les torrents sur un Raspberry Pi sans saccades : qBittorrent ralentit pendant un film et retrouve sa vitesse au générique.",
+      "en-US": "Jellyfin and torrents on a Raspberry Pi without the stutter: qBittorrent slows down while a film plays and gets its speed back after the credits."
+    },
+    "publishedAt": "2026-10-28T13:08:48Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.1.0",
+    "version": "v0.1.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.7.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🤝 Playing with Others"
+    },
+    "description": {
+      "fr-FR": "Le cœur de qbit-ops s’ouvre aux autres outils : une bibliothèque documentée, des limites de vitesse pilotables, plusieurs instances & un délai d’attente.",
+      "en-US": "qbit-ops opens its core to other tools: a documented library, speed limits you can drive, several instances & a request timeout."
+    },
+    "publishedAt": "2026-10-27T14:48:25Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.7.0",
+    "version": "v0.7.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.6.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🚪 Come On In"
+    },
+    "description": {
+      "fr-FR": "Installation en une ligne, complétion shell qui connaît votre bibliothèque, tri sur les listes, configuration depuis le TUI & un rafraîchissement qui ne récupère plus deux fois toute la bibliothèque.",
+      "en-US": "One-line install, shell completion that knows your library, sorting on the list commands, configuration from the TUI & a refresh that stops paying twice."
+    },
+    "publishedAt": "2026-09-04T17:38:07Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.6.0",
+    "version": "v0.6.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.5.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "📚 Know Your Library - Partie 2",
+      "en-US": "📚 Know Your Library, Part 2"
+    },
+    "description": {
+      "fr-FR": "Recherche tolérante et classée, trackers nommés sans exposer la passkey, TUI temps réel, serveur MCP en lecture seule & distribution PyPI/Homebrew/GHCR.",
+      "en-US": "Order-tolerant ranked search, trackers named without exposing the passkey, live TUI, read-only MCP server & PyPI/Homebrew/GHCR distribution."
+    },
+    "publishedAt": "2026-08-24T18:52:31Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.5.0",
+    "version": "v0.5.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.4.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "📚 Know Your Library - Partie 1",
+      "en-US": "📚 Know Your Library, Part 1"
+    },
+    "description": {
+      "fr-FR": "Des filtres qui se combinent sur toutes les opérations, l’import de fichiers .torrent, une suppression gardée comme à haut risque, une restauration qui n’écrase rien & une première publication sur PyPI.",
+      "en-US": "Filters that combine across every operation, .torrent import, deletion guarded as high risk, a restore that overwrites nothing & a first release on PyPI."
+    },
+    "publishedAt": "2026-08-13T19:15:13Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.4.0",
+    "version": "v0.4.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.3.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🔍 Look Before You Leap"
+    },
+    "description": {
+      "fr-FR": "Un TUI, un diagnostic qui s’explique, chaque modification pesée selon son risque, un CLI plus lisible & des passkeys masquées dans toutes les sorties.",
+      "en-US": "A TUI, a diagnosis that explains itself, every change weighed by its risk, a clearer command line & passkeys redacted from every output."
+    },
+    "publishedAt": "2026-08-02T15:06:59Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.3.0",
+    "version": "v0.3.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.2.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "📦 By the Dozen"
+    },
+    "description": {
+      "fr-FR": "Premières commandes, pensées pour toute la bibliothèque : actions groupées sur les torrents, trackers remplacés et audités en masse, listes filtrées & export complet comparable par diff.",
+      "en-US": "First commands, built for the whole library: bulk torrent actions, trackers replaced and audited in bulk, filtered lists & a full export you can diff."
+    },
+    "publishedAt": "2026-06-14T14:57:30Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.2.0",
+    "version": "v0.2.0"
+  },
+  {
+    "id": "github:LECOQQ/qbit-ops:v0.1.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🧱 First Brick"
+    },
+    "description": {
+      "fr-FR": "Lancement du projet : une CI qui vérifie chaque modification, une installation par pipx & un journal des versions dès le premier jour.",
+      "en-US": "Project launch: a CI that checks every change, a pipx install & a changelog from day one."
+    },
+    "publishedAt": "2026-06-13T22:32:07Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.1.0",
+    "version": "v0.1.0"
+  }
+]

@@ -1,0 +1,19 @@
+.git
+.gitea
+.next
+.env
+.env.*
+!.env.example
+node_modules
+.pnpm-store
+out
+build
+# Regenerated inside the image: shipping the host's variants would make the
+# build depend on local state and silently reuse them through the mtime cache.
+public/images/generated
+coverage
+playwright-report
+test-results
+infra/release.json
+*.log
+*.tsbuildinfo

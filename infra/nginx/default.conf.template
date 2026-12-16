@@ -1,0 +1,106 @@
+# The inline scripts of each page, hashed by scripts/csp-hashes.mjs at build.
+# First: it sets map_hash_bucket_size, which no map may precede.
+include /etc/nginx/csp-hashes.conf;
+
+# Language keys and prefixes are those of localeConfig (lib/i18n.ts); tests/unit/routes-registry.test.ts compares them.
+map "$cookie_locale:$uri" $locale_redirect {
+    default "";
+    "en-US:/" /en/;
+    ~^en-US:(?<french_path>/(?:about|activity|articles|contact|privacy|projects(?:/[A-Za-z0-9-]+)?|blog(?:/(?:rss\.xml|[A-Za-z0-9-]+))?)/?)$ /en$french_path;
+    ~^fr-FR:/en/?$ /;
+    ~^fr-FR:/en(?<english_path>/(?:about|activity|articles|contact|privacy|projects(?:/[A-Za-z0-9-]+)?|blog(?:/(?:rss\.xml|[A-Za-z0-9-]+))?)/?)$ $english_path;
+}
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+    charset utf-8;
+    server_tokens off;
+    # The proxy in front terminates TLS: an absolute Location would name http.
+    absolute_redirect off;
+
+    # A location with its own add_header drops the server's: each one includes
+    # the file again.
+    include /etc/nginx/conf.d/snippets/security-headers.conf;
+
+    if ($locale_redirect != "") {
+        return 307 $locale_redirect$is_args$args;
+    }
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 256;
+    gzip_types application/javascript application/json application/xml image/svg+xml text/css text/plain text/xml;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        include /etc/nginx/conf.d/snippets/security-headers.conf;
+        try_files $uri =404;
+    }
+
+    # The reader counts are refreshed outside the image: a mounted
+    # directory, read-only, never cached, with the security headers of the site.
+    location = /stats/readers.json {
+        alias /usr/share/nginx/stats/readers.json;
+        add_header Cache-Control "no-cache";
+        include /etc/nginx/conf.d/snippets/security-headers.conf;
+    }
+
+    location /images/ {
+        expires 30d;
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+
+    # The page has four names: each one is reachable as an error page only,
+    # never by a request of its own.
+    location = /404.html {
+        internal;
+    }
+
+    location = /404 {
+        internal;
+    }
+
+    location = /404/ {
+        internal;
+    }
+
+    location = /404/index.html {
+        internal;
+    }
+
+    # A dead English link gets the English page, still a 404, and the language
+    # cookie stays untouched: the map above redirects only the pages of the
+    # site.
+    location /en/ {
+        try_files $uri $uri.html $uri/ =404;
+        error_page 404 /en/404/;
+    }
+
+    location = /en/404/ {
+        internal;
+        error_page 404 /en/404/;
+    }
+
+    location = /en/404/index.html {
+        internal;
+        error_page 404 /en/404/;
+    }
+}
