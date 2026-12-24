@@ -20,7 +20,7 @@ export function createProjectMetadata(
   if (!project) return {}
 
   return createPageMetadata({
-    title: project.title,
+    title: project.metaTitle ?? project.title,
     description: project.description,
     canonical: `/projects/${project.slug}/`,
     locale,

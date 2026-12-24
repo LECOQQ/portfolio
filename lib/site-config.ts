@@ -31,18 +31,20 @@ export const siteConfig = {
 
 const localizedSiteConfig = {
   'fr-FR': {
+    homeTitle: `${siteConfig.name} - ${siteConfig.jobTitle}, open source et self-hosted`,
     description:
       'Maker par goût, software par métier, self-hosted par principe.',
     applicationName: `${siteConfig.name} - Portfolio`,
   },
   'en-US': {
+    homeTitle: `${siteConfig.name} - ${siteConfig.jobTitle}, open source and self-hosted`,
     description:
       'Maker by passion, software by trade, self-hosted by principle.',
     applicationName: `${siteConfig.name}'s Portfolio`,
   },
 } as const satisfies Record<
   Locale,
-  { description: string; applicationName: string }
+  { homeTitle: string; description: string; applicationName: string }
 >
 
 export { FULLY_TRANSLATED_ROUTES } from '@/lib/routes'
@@ -152,7 +154,7 @@ export function createRootMetadata(locale: Locale): Metadata {
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
-      default: siteConfig.name,
+      default: localized.homeTitle,
       template: `%s - ${siteConfig.name}`,
     },
     description: localized.description,

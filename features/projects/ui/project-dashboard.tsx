@@ -155,11 +155,29 @@ export function ProjectDashboard({
             <p className="text-site-foreground/70 mt-3 max-w-xl leading-relaxed text-pretty sm:text-lg">
               {project.description}
             </p>
+            {/* Follows the description it goes on from, and keeps the column of
+                the facts no taller than this one. */}
+            {project.site ? (
+              <div className="mt-4 flex">
+                <a
+                  href={project.site}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-umami-event="project-site-click"
+                  data-umami-event-location="project-detail"
+                  data-umami-event-project={project.slug}
+                  className={LINK_CLASSNAME}
+                >
+                  {messages.viewSite.replace('{project}', project.title)}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+              </div>
+            ) : null}
           </div>
           {/* The facts and the ways out weigh the right of the header, as an
               app store puts the action across from the name. */}
           <div
-            className={`flex flex-col gap-4 lg:col-span-1 lg:items-end lg:self-end lg:pb-1 lg:text-right ${project.logo ? 'sm:col-span-2' : ''}`}
+            className={`flex flex-col gap-4 lg:col-span-1 lg:items-end lg:self-end lg:text-right ${project.site ? '' : 'lg:pb-1'} ${project.logo ? 'sm:col-span-2' : ''}`}
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:flex-col lg:items-end">
               <p

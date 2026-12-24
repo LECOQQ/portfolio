@@ -1,5 +1,21 @@
 [
   {
+    "id": "github:LECOQQ/qbit-ops:v0.8.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "title": {
+      "fr-FR": "🔑 Keys, Not Passwords"
+    },
+    "description": {
+      "fr-FR": "Une clé d’API suffit pour se connecter, sans le mot de passe de la WebUI, et trois failles de sécurité sont corrigées.",
+      "en-US": "An API key is enough to connect, without the WebUI password, and three security issues are fixed."
+    },
+    "publishedAt": "2026-12-19T09:05:17Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.8.0",
+    "version": "v0.8.0"
+  },
+  {
     "id": "github:LECOQQ/Waitarr:v0.4.1",
     "source": "github",
     "kind": "release",

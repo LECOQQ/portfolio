@@ -182,6 +182,9 @@ export type ProjectIllustration = NonNullable<
 >
 
 export const projectFrontmatterSchema = baseContentFrontmatterSchema.extend({
+  /** What the browser tab and the search results call the sheet, when its name
+   * alone does not say what the project is. The page still shows `title`. */
+  metaTitle: z.string().min(1).optional(),
   publishedAt: isoDateSchema,
   stack: z.array(z.string()),
   type: projectTypeSchema,
@@ -209,6 +212,8 @@ export const projectFrontmatterSchema = baseContentFrontmatterSchema.extend({
   /** Secondary "voir le code" action on the dashboard - cards and the
    * spotlight always route to `/projects/[slug]` regardless of this field. */
   link: z.string().url().optional(),
+  /** The project's own site, in the language of the sheet when it has one. */
+  site: z.string().url().optional(),
   /** schema.org `applicationCategory` for a distributable project, e.g.
    * `'DeveloperApplication'`. Authored, never inferred: it only ships in the
    * structured data when the author asserts it. */

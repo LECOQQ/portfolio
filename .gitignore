@@ -44,3 +44,8 @@ next-env.d.ts
 # Misc
 .vercel
 *.pem
+.agents
+.harness
+.claude/rules/harness.md
+.claude/settings.json
+.worktrees/

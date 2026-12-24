@@ -46,6 +46,8 @@ const STRUCTURAL_FIELDS = [
 /** Frontmatter fields that are wording: a translation is free to change them. */
 const TRANSLATABLE_FIELDS = [
   'title',
+  'metaTitle',
+  'site',
   'description',
   'statusLabel',
   'coverAlt',

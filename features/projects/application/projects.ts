@@ -24,6 +24,7 @@ const CONTENT_PATH = 'content/projects'
 export type Project = {
   slug: string
   title: string
+  metaTitle?: string | undefined
   description: string
   cover?: string | undefined
   coverAlt?: string | undefined
@@ -44,6 +45,7 @@ export type Project = {
   featured: boolean
   spotlight: boolean
   link?: string | undefined
+  site?: string | undefined
   /** Page listing every release, when the project publishes a stream. */
   releasesUrl?: string | undefined
   /** Name of the forge hosting the project's source, when it has releases. */
@@ -106,6 +108,7 @@ function loadProjects(locale: Locale = DEFAULT_LOCALE): Project[] {
       return {
         slug: entry.slug,
         title: frontmatter.title,
+        metaTitle: frontmatter.metaTitle,
         description: frontmatter.description,
         cover: frontmatter.cover,
         coverAlt: frontmatter.coverAlt,
@@ -128,6 +131,7 @@ function loadProjects(locale: Locale = DEFAULT_LOCALE): Project[] {
         featured: frontmatter.featured,
         spotlight: frontmatter.spotlight,
         link: frontmatter.link,
+        site: frontmatter.site,
         applicationCategory: frontmatter.applicationCategory,
         operatingSystem: frontmatter.operatingSystem,
         indicators: frontmatter.indicators,

@@ -40,3 +40,11 @@ CHANGELOG.md
 # list item and rewrites the entry into something that no longer parses as
 # the record it is.
 LEARNINGS.md
+
+# Files of the starter-kits template: `make template-update` rewrites them, a
+# formatter would only turn each update into a conflict
+.copier-answers.yml
+.gitea/ISSUE_TEMPLATE/
+.gitea/pull_request_template.md
+.gitea/workflows/security.yml
+SECURITY.md

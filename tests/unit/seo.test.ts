@@ -15,7 +15,11 @@ import {
   createBlogPostStructuredData,
   createProjectStructuredData,
 } from '@/lib/structured-data'
-import { createPageMetadata, FULLY_TRANSLATED_ROUTES } from '@/lib/site-config'
+import {
+  createPageMetadata,
+  createRootMetadata,
+  FULLY_TRANSLATED_ROUTES,
+} from '@/lib/site-config'
 import {
   DEFAULT_LOCALE,
   ENGLISH_LOCALE,
@@ -151,6 +155,19 @@ describe('SEO metadata routes', () => {
       },
     })
   })
+
+  it.each([
+    [DEFAULT_LOCALE, 'open source et self-hosted'],
+    [ENGLISH_LOCALE, 'open source and self-hosted'],
+  ] as const)(
+    'says more than a name in the %s home title',
+    (locale, ending) => {
+      expect(createRootMetadata(locale).title).toEqual({
+        default: `Quentin Lecoq - Product & Platform builder, ${ending}`,
+        template: '%s - Quentin Lecoq',
+      })
+    },
+  )
 
   it('keeps untranslated English fallbacks out of the index', () => {
     const metadata = createPageMetadata({

@@ -25,6 +25,8 @@ export type ProjectsMessages = {
   empty: string
   backToIndex: string
   viewCode: string
+  /** `{project}` stands for the name of the project. */
+  viewSite: string
   why: string
   decisions: string
   figures: string
@@ -74,6 +76,7 @@ export const projects = {
     empty: 'Aucun projet ne correspond à ces critères.',
     backToIndex: 'Retour aux projets',
     viewCode: 'Voir le code',
+    viewSite: 'Voir le site',
     why: 'Pourquoi',
     decisions: 'Les choix',
     figures: 'En chiffres',
@@ -122,6 +125,7 @@ export const projects = {
     empty: 'No project matches these filters.',
     backToIndex: 'Back to projects',
     viewCode: 'View code',
+    viewSite: 'Want to learn more about {project}?',
     why: 'Why',
     decisions: 'The choices',
     figures: 'In numbers',

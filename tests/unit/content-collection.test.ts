@@ -19,7 +19,7 @@ import {
   readLocalizedContent,
   resetContentCaches,
 } from '@/lib/content-collection'
-import { locales } from '@/lib/i18n'
+import { DEFAULT_LOCALE, ENGLISH_LOCALE, locales } from '@/lib/i18n'
 
 vi.mock('node:fs', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:fs')>()
@@ -95,6 +95,17 @@ describe('content collections at build time', () => {
       expect(count, path).toBe(1)
     }
   })
+
+  it.each([
+    [DEFAULT_LOCALE, 'qbit-ops, CLI et TUI pour qBittorrent'],
+    [ENGLISH_LOCALE, 'qbit-ops, a CLI and TUI for qBittorrent'],
+  ] as const)(
+    'says what a project is in its %s page title',
+    (locale, title) => {
+      expect(getProject('qbit-ops', locale)?.title).toBe('qbit-ops')
+      expect(createProjectMetadata('qbit-ops', locale).title).toBe(title)
+    },
+  )
 
   it('reads the files again under next dev, where content is edited live', () => {
     vi.stubEnv('NODE_ENV', 'development')

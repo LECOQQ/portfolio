@@ -75,6 +75,28 @@ describe('project detail page', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('links the site of a project that has one, in the language of the sheet', async () => {
+    const { unmount } = render(await ProjectPage({ slug: 'qbit-ops' }))
+    expect(screen.getByRole('link', { name: 'Voir le site' })).toHaveAttribute(
+      'href',
+      'https://lecoqq.github.io/qbit-ops/fr/',
+    )
+    unmount()
+
+    render(await ProjectPage({ slug: 'waitarr' }))
+    expect(
+      screen.queryByRole('link', { name: 'Voir le site' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('names the project in the English link to its site', async () => {
+    render(await ProjectPage({ slug: 'qbit-ops', locale: 'en-US' }))
+
+    expect(
+      screen.getByRole('link', { name: 'Want to learn more about qbit-ops?' }),
+    ).toHaveAttribute('href', 'https://lecoqq.github.io/qbit-ops/')
+  })
+
   it('links each mention of the project to where it was made', async () => {
     const project = getProject('qbit-ops')
     expect(project?.mentions.length).toBeGreaterThan(0)
