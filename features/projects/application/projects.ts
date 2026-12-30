@@ -28,6 +28,7 @@ export type Project = {
   title: string
   metaTitle?: string | undefined
   description: string
+  metaDescription?: string | undefined
   cover?: string | undefined
   coverAlt?: string | undefined
   coverFocus?: CoverFocus | undefined
@@ -114,6 +115,7 @@ function loadProjects(locale: Locale = DEFAULT_LOCALE): Project[] {
         title: frontmatter.title,
         metaTitle: frontmatter.metaTitle,
         description: frontmatter.description,
+        metaDescription: frontmatter.metaDescription,
         cover: frontmatter.cover,
         coverAlt: frontmatter.coverAlt,
         coverFocus: frontmatter.coverFocus,

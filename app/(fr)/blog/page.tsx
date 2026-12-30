@@ -4,7 +4,7 @@ import { getUiMessages } from '@/lib/i18n-messages'
 import { createPageMetadata } from '@/lib/site-config'
 
 export const metadata = createPageMetadata({
-  title: 'Écrits',
+  title: 'Écrits sur la défense, l’Europe et mes projets',
   description: getUiMessages(DEFAULT_LOCALE).blog.description,
   canonical: '/blog/',
   translatedLocales: locales,

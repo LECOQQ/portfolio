@@ -39,6 +39,9 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const baseContentFrontmatterSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
+  /** What the search results show under the title, when the description of
+   * the page is too short for them. The page still shows `description`. */
+  metaDescription: z.string().min(1).optional(),
 })
 
 export const legalFrontmatterSchema = baseContentFrontmatterSchema.extend({

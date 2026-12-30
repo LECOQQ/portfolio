@@ -7,7 +7,7 @@ const document = getLegalDocument('privacy')
 
 export const metadata = createPageMetadata({
   title: document?.title ?? '',
-  description: document?.description ?? '',
+  description: document?.metaDescription ?? document?.description ?? '',
   canonical: '/privacy/',
   ...(document ? { translatedLocales: document.translatedLocales } : {}),
 })

@@ -49,6 +49,7 @@ const TRANSLATABLE_FIELDS = [
   'metaTitle',
   'site',
   'description',
+  'metaDescription',
   'statusLabel',
   'coverAlt',
   'indicators',

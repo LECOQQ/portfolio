@@ -34,17 +34,28 @@ const localizedSiteConfig = {
     homeTitle: `${siteConfig.name} - ${siteConfig.jobTitle}, open source et self-hosted`,
     description:
       'Maker par goût, software par métier, self-hosted par principe.',
+    metaDescription:
+      'Maker par goût, software par métier, self-hosted par principe. Mes projets open source, mes écrits et mon parcours, de l’embarqué à la stratégie produit.',
     applicationName: `${siteConfig.name} - Portfolio`,
   },
   'en-US': {
     homeTitle: `${siteConfig.name} - ${siteConfig.jobTitle}, open source and self-hosted`,
     description:
       'Maker by passion, software by trade, self-hosted by principle.',
+    metaDescription:
+      'Maker by passion, software by trade, self-hosted by principle. My open source projects, my writing and my path, from embedded systems to product strategy.',
     applicationName: `${siteConfig.name}'s Portfolio`,
   },
 } as const satisfies Record<
   Locale,
-  { homeTitle: string; description: string; applicationName: string }
+  {
+    homeTitle: string
+    /** The motto, as the structured data and llms.txt quote it. */
+    description: string
+    /** The motto and what the site holds, for the search results. */
+    metaDescription: string
+    applicationName: string
+  }
 >
 
 export { FULLY_TRANSLATED_ROUTES } from '@/lib/routes'
@@ -157,7 +168,7 @@ export function createRootMetadata(locale: Locale): Metadata {
       default: localized.homeTitle,
       template: `%s - ${siteConfig.name}`,
     },
-    description: localized.description,
+    description: localized.metaDescription,
     applicationName: localized.applicationName,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,

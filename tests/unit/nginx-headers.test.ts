@@ -214,6 +214,23 @@ describe('Other server settings', () => {
     expect(types).toContain('application/xml')
   })
 
+  it('never shows a returning visitor the former version of a page or a visual', () => {
+    const expiries = blocks.flatMap(({ name, directives }) =>
+      directives
+        .filter((line) => line.startsWith('expires '))
+        .map((line) => [name, line]),
+    )
+
+    // `expires -1` sends `Cache-Control: no-cache`: kept, but checked. Only a
+    // name that carries a hash may be kept without asking.
+    expect(expiries).toEqual([
+      ['server', 'expires -1'],
+      ['location /_next/static/', 'expires 1y'],
+      // Sends the same header by itself.
+      ['location = /stats/readers.json', 'expires off'],
+    ])
+  })
+
   it('relays the sitemap of each project site, and resolves its host per request', () => {
     const relay = blocks.find((block) => block.name.includes('/sitemaps/'))!
     const path = new RegExp(

@@ -4,9 +4,9 @@ import { createPageMetadata } from '@/lib/site-config'
 import { FallbackContent } from '@/ui/fallback-content'
 
 export const metadata = createPageMetadata({
-  title: 'About',
+  title: 'Background, from embedded to product strategy',
   description:
-    "Quentin Lecoq's background, publications, awards and skills - from real-time embedded systems to product strategy.",
+    "Quentin Lecoq's background, publications, awards and skills: an engineer and maker, from real-time embedded systems to product strategy.",
   canonical: '/about/',
   translatedLocales: locales,
   locale: ENGLISH_LOCALE,

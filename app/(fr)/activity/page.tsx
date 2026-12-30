@@ -3,9 +3,9 @@ import { DEFAULT_LOCALE, locales } from '@/lib/i18n'
 import { createPageMetadata } from '@/lib/site-config'
 
 export const metadata = createPageMetadata({
-  title: 'Sorties d’atelier',
+  title: 'Sorties d’atelier, les versions de mes projets',
   description:
-    'Les sorties publiques récentes de mes projets, réunies dans un même journal.',
+    'Les dernières versions publiées de mes projets, réunies dans un même journal : la date, ce que chacune apporte et le lien vers ses notes de version.',
   canonical: '/activity/',
   translatedLocales: locales,
 })

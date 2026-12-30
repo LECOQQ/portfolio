@@ -3,9 +3,9 @@ import { DEFAULT_LOCALE, locales } from '@/lib/i18n'
 import { createPageMetadata } from '@/lib/site-config'
 
 export const metadata = createPageMetadata({
-  title: 'Contact',
+  title: 'Contact, parler d’un projet ou demander mon CV',
   description:
-    "Pour discuter de projets, échanger sur mes travaux ou simplement dire bonjour, n'hésitez pas à me contacter.",
+    'Une idée à concrétiser, une question sur mes travaux, une demande de CV ou simplement un bonjour : voici comment me joindre.',
   canonical: '/contact/',
   translatedLocales: locales,
 })

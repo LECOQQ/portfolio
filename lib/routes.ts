@@ -17,10 +17,10 @@ export type LlmsEntry = { order: number; name: string; description: string }
  *
  * `translated` marks a page whose interface and content are both fully
  * translated, so its English route indexes on its own canonical instead of
- * falling back to French (ADR-008). `/projects/` stays out: its English
- * route is still served as French content, though its published sheets have an
- * English version. `/privacy/`
- * is out too: it follows the translations its legal document actually has.
+ * falling back to French (ADR-008). `/projects/` is one as long as every
+ * published sheet has an English version, which `tests/ui/i18n-pages.test.tsx`
+ * checks. `/privacy/` stays out: it follows the translations its legal document
+ * actually has.
  *
  * `llms` is absent for a page the llms.txt document presents elsewhere.
  */
@@ -114,7 +114,7 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   },
   {
     path: '/projects/',
-    translated: false,
+    translated: true,
     sitemap: { changeFrequency: 'weekly', priority: 0.9 },
     llms: {
       order: 3,

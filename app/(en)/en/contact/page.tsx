@@ -4,9 +4,9 @@ import { createPageMetadata } from '@/lib/site-config'
 import { FallbackContent } from '@/ui/fallback-content'
 
 export const metadata = createPageMetadata({
-  title: 'Contact',
+  title: 'Contact, discuss a project or request my CV',
   description:
-    'To discuss a project, talk about my work or simply say hello, feel free to get in touch.',
+    'An idea to bring to life, a question about my work, a request for my CV or simply a hello: here is how to get in touch with me.',
   canonical: '/contact/',
   translatedLocales: locales,
   locale: ENGLISH_LOCALE,

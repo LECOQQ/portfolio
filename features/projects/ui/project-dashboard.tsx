@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { INDEX_TABLE_ROW } from '@/components/index-table'
 import { MAIN_CONTENT } from '@/lib/main-content'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -407,27 +408,30 @@ export function ProjectDashboard({
             <h2 id="project-guides" className={SECTION_TITLE_CLASSNAME}>
               {messages.guides}
             </h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            {/* One line per problem, as in the tables of the site: the
+                problem, its answer, the way there. The hover band reaches
+                past the column, so the text keeps its edge. */}
+            <ul className="-mx-3 mt-5">
               {project.guides.map((guide) => (
-                <li key={guide.href}>
+                <li key={guide.href} className={INDEX_TABLE_ROW}>
                   <a
                     href={guide.href}
                     target="_blank"
                     rel="noreferrer"
                     data-umami-event="project-guide-click"
                     data-umami-event-project={project.slug}
-                    className="group/guide focus-visible:ring-site-accent/40 flex h-full flex-col rounded-2xl border border-white/8 bg-white/4 p-6 transition-colors duration-300 hover:border-white/20 focus-visible:ring-2 focus-visible:outline-none"
+                    className="group/guide focus-visible:ring-site-accent/40 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 rounded-xl px-3 py-4 transition-colors duration-300 hover:bg-white/4 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none sm:grid-cols-[16rem_minmax(0,1fr)_auto]"
                   >
-                    <h3 className="font-identity text-site-foreground text-lg leading-snug font-semibold tracking-tight text-pretty">
+                    <h3 className="font-identity text-site-foreground group-hover/guide:text-site-accent text-lg leading-snug font-semibold tracking-tight transition-colors duration-300 motion-reduce:transition-none">
                       {guide.title}
                     </h3>
-                    <p className="text-site-foreground/65 mt-2 mb-5 leading-relaxed text-pretty">
+                    <p className="text-site-foreground/65 col-start-1 leading-relaxed text-pretty sm:col-start-2">
                       {guide.body}
                     </p>
                     <ArrowUpRight
                       aria-hidden="true"
                       size={18}
-                      className="text-site-accent mt-auto transition-transform duration-300 group-hover/guide:translate-x-0.5 group-hover/guide:-translate-y-0.5 motion-reduce:transition-none"
+                      className="text-site-accent col-start-2 row-start-1 self-center transition-transform duration-300 group-hover/guide:translate-x-0.5 group-hover/guide:-translate-y-0.5 motion-reduce:transition-none sm:col-start-3"
                     />
                   </a>
                 </li>

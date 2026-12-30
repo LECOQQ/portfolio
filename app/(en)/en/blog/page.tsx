@@ -5,7 +5,7 @@ import { createPageMetadata } from '@/lib/site-config'
 import { FallbackContent } from '@/ui/fallback-content'
 
 export const metadata = createPageMetadata({
-  title: 'Writing',
+  title: 'Writing on defence, Europe and my projects',
   description: getUiMessages(ENGLISH_LOCALE).blog.description,
   canonical: '/blog/',
   translatedLocales: locales,

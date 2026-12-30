@@ -61,7 +61,7 @@ export const blog = {
     intro:
       'Notes, explorations et retours d’expérience sur mes travaux récents et mes sujets d’intérêt.',
     description:
-      "Réflexions personnelles sur l'actualité, les projets et les expériences.",
+      'Essais et retours d’expérience : l’autonomie stratégique de l’Europe, la guerre des drones et les coulisses de mes projets open source.',
     rssLabel: 'S’abonner au flux RSS',
     feedPage: {
       eyebrow: 'Flux RSS',
@@ -110,7 +110,7 @@ export const blog = {
     intro:
       'Notes, explorations and field reports on my recent work and the subjects I follow.',
     description:
-      'Personal reflections on current affairs, projects and experiments.',
+      "Essays and field reports: Europe's strategic autonomy, war in the age of drones, and what goes on behind my open source projects.",
     rssLabel: 'Subscribe to the RSS feed',
     feedPage: {
       eyebrow: 'RSS feed',

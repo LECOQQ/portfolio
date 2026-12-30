@@ -9,7 +9,7 @@ import EnglishArticlesPage, {
 describe('ArticlesPage', () => {
   it('exposes canonical metadata', () => {
     expect(metadata).toMatchObject({
-      title: 'Articles de recherche',
+      title: 'Articles de recherche en instrumentation d’essais',
       alternates: { canonical: '/articles/' },
       openGraph: { url: '/articles/' },
     })

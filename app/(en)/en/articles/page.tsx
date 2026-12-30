@@ -4,9 +4,9 @@ import { createPageMetadata } from '@/lib/site-config'
 import { FallbackContent } from '@/ui/fallback-content'
 
 export const metadata = createPageMetadata({
-  title: 'Research papers',
+  title: 'Research papers on test instrumentation',
   description:
-    'Research publications on test instrumentation, embedded processing and data acquisition systems.',
+    'Research papers on test instrumentation, embedded processing and data acquisition systems, with a link to the official source of each one.',
   canonical: '/articles/',
   translatedLocales: locales,
   locale: ENGLISH_LOCALE,

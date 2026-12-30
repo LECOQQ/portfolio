@@ -3,9 +3,9 @@ import { DEFAULT_LOCALE, locales } from '@/lib/i18n'
 import { createPageMetadata } from '@/lib/site-config'
 
 export const metadata = createPageMetadata({
-  title: 'Flux RSS',
+  title: 'Flux RSS des écrits, en texte complet',
   description:
-    'Adresse du flux RSS des écrits, texte complet compris, et liste des articles qu’il porte.',
+    'L’adresse du flux RSS à copier dans votre lecteur, pour recevoir chaque nouvel écrit en texte complet, et la liste des articles qu’il contient.',
   canonical: '/blog/feed/',
   translatedLocales: locales,
 })

@@ -22,6 +22,10 @@ server {
     server_tokens off;
     # The proxy in front terminates TLS: an absolute Location would name http.
     absolute_redirect off;
+    # A page, an image or a video keeps its name when it changes: the browser
+    # asks each time whether its copy is still the right one, and a 304 answers
+    # in a few bytes. Only the names of /_next/static/ carry a hash.
+    expires -1;
 
     # A location with its own add_header drops the server's: each one includes
     # the file again.
@@ -53,6 +57,7 @@ server {
     # directory, read-only, never cached, with the security headers of the site.
     location = /stats/readers.json {
         alias /usr/share/nginx/stats/readers.json;
+        expires off;
         add_header Cache-Control "no-cache";
         include /etc/nginx/conf.d/snippets/security-headers.conf;
     }
@@ -81,7 +86,6 @@ server {
     }
 
     location /images/ {
-        expires 30d;
         try_files $uri =404;
     }
 

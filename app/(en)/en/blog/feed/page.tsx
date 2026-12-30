@@ -4,9 +4,9 @@ import { createPageMetadata } from '@/lib/site-config'
 import { FallbackContent } from '@/ui/fallback-content'
 
 export const metadata = createPageMetadata({
-  title: 'RSS feed',
+  title: 'RSS feed of the writing, in full text',
   description:
-    'Address of the RSS feed of the writing, full text included, and the list of articles it carries.',
+    'The address of the RSS feed to paste into your reader, to get every new piece in full text, and the list of the articles it already carries.',
   canonical: '/blog/feed/',
   translatedLocales: locales,
   locale: ENGLISH_LOCALE,

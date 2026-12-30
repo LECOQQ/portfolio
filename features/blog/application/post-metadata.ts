@@ -18,7 +18,7 @@ export function createBlogPostMetadata(
 
   return createPageMetadata({
     title: post.title,
-    description: post.description,
+    description: post.metaDescription ?? post.description,
     canonical: `/blog/${post.slug}/`,
     locale,
     translatedLocales: post.translatedLocales,

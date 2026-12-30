@@ -196,7 +196,6 @@ describe('SEO metadata routes', () => {
           (locale) => `https://quentinlecoq.fr${localizePath(path, locale)}`,
         ),
       ),
-      'https://quentinlecoq.fr/projects/',
       ...(getLegalDocument('privacy')?.translatedLocales ?? []).map(
         (locale) =>
           `https://quentinlecoq.fr${localizePath('/privacy/', locale)}`,

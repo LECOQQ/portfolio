@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, locales } from '@/lib/i18n'
 import { createPageMetadata } from '@/lib/site-config'
 
 export const metadata = createPageMetadata({
-  title: 'Articles de recherche',
+  title: 'Articles de recherche en instrumentation d’essais',
   description:
     'Publications de recherche autour de l’instrumentation d’essais, du traitement embarqué et des systèmes d’acquisition de données.',
   canonical: '/articles/',

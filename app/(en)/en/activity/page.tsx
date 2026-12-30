@@ -4,9 +4,9 @@ import { createPageMetadata } from '@/lib/site-config'
 import { FallbackContent } from '@/ui/fallback-content'
 
 export const metadata = createPageMetadata({
-  title: 'Workshop releases',
+  title: 'Workshop releases, the versions of my projects',
   description:
-    'Recent public releases from my projects, gathered in a single log.',
+    'The latest published versions of my projects, gathered in a single log: the date, what each one brings and the link to its release notes.',
   canonical: '/activity/',
   translatedLocales: locales,
   locale: ENGLISH_LOCALE,

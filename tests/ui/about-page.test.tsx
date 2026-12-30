@@ -6,16 +6,18 @@ import { AboutPage } from '@/features/resume/ui/about-page'
 describe('AboutPage', () => {
   it('exposes canonical metadata', () => {
     expect(metadata).toMatchObject({
-      title: 'À propos',
+      title: 'Parcours, de l’embarqué à la stratégie produit',
       alternates: {
         canonical: '/about/',
         types: { 'application/rss+xml': '/blog/rss.xml' },
       },
       openGraph: {
-        title: 'À propos - Quentin Lecoq',
+        title: 'Parcours, de l’embarqué à la stratégie produit - Quentin Lecoq',
         url: '/about/',
       },
-      twitter: { title: 'À propos - Quentin Lecoq' },
+      twitter: {
+        title: 'Parcours, de l’embarqué à la stratégie produit - Quentin Lecoq',
+      },
     })
   })
 

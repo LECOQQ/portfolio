@@ -19,6 +19,7 @@ export type BlogPost = {
   title: string
   displayTitle: string
   description: string
+  metaDescription?: string | undefined
   cover?: string | undefined
   coverAlt?: string | undefined
   coverFocus?: CoverFocus | undefined
@@ -66,6 +67,7 @@ function loadBlogPosts(locale: Locale = DEFAULT_LOCALE): BlogPost[] {
         title,
         displayTitle,
         description: frontmatter.description,
+        metaDescription: frontmatter.metaDescription,
         cover: frontmatter.cover,
         coverAlt: frontmatter.coverAlt,
         coverFocus: frontmatter.coverFocus,

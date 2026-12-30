@@ -17,6 +17,7 @@ const UPDATED_AT_LABELS: Record<Locale, string> = {
 export type LegalDocument = {
   title: string
   description: string
+  metaDescription?: string | undefined
   /**
    * Ready-to-render meta line, e.g. `Last updated: July 4, 2026 · 3 min read`.
    */
@@ -60,6 +61,7 @@ export function getLegalDocument(
   return {
     title: frontmatter.title,
     description: frontmatter.description,
+    metaDescription: frontmatter.metaDescription,
     meta: `${labelled(UPDATED_AT_LABELS[entry.contentLocale], updatedAtLabel, entry.contentLocale)} · ${readingTime.label}`,
     translatedLocales: entry.translatedLocales,
     contentLocale: entry.contentLocale,

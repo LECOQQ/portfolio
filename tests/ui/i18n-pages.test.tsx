@@ -32,6 +32,7 @@ describe('English fallback pages', () => {
       ['/blog/', blogMetadata],
       ['/blog/feed/', blogFeedMetadata],
       ['/contact/', contactMetadata],
+      ['/projects/', projectsMetadata],
     ])
 
     // Driven by the shared list, so a route can never be indexed in the
@@ -52,14 +53,12 @@ describe('English fallback pages', () => {
     }
   })
 
-  it('keeps the projects catalogue canonical to French, outside the fully translated routes', () => {
-    expect(projectsMetadata).toMatchObject({
-      alternates: {
-        canonical: '/projects/',
-        languages: { 'fr-FR': '/projects/' },
-      },
-      robots: { index: false, follow: true },
-    })
+  it('lists only translated sheets in the English projects catalogue', () => {
+    // The catalogue is indexed in English: a sheet published in French only
+    // would put French content on it.
+    for (const { slug, translatedLocales } of getProjects(ENGLISH_LOCALE)) {
+      expect(translatedLocales, slug).toContain(ENGLISH_LOCALE)
+    }
   })
 
   it('indexes a translated project sheet on its own English canonical', async () => {

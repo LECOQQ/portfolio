@@ -132,7 +132,7 @@ emit_translated_route '/articles/' 'app/(fr)/articles/page.tsx' 'features/resume
 emit_translated_route '/blog/' 'app/(fr)/blog/page.tsx' 'features/blog/ui/blog-page.tsx'
 emit_translated_route '/blog/feed/' 'app/(fr)/blog/feed/page.tsx' 'features/blog/ui/blog-feed-page.tsx' features/blog/ui/feed-address.tsx features/blog/ui/blog-table.tsx
 emit_translated_route '/contact/' 'app/(fr)/contact/page.tsx' 'features/contact/ui/contact-page.tsx'
-emit_route '/projects/' 'app/(fr)/projects/page.tsx'
+emit_translated_route '/projects/' 'app/(fr)/projects/page.tsx'
 emit_route '/privacy/' 'app/(fr)/privacy/page.tsx' content/legal/privacy.mdx
 if [[ -e content/legal/privacy.en.mdx ]]; then
   emit_route '/en/privacy/' 'app/(en)/en/privacy/page.tsx' content/legal/privacy.en.mdx
