@@ -9,7 +9,10 @@ import { KeyTakeaways } from '@/components/mdx/key-takeaways'
 import { MdxImage } from '@/components/mdx/image'
 import { MdxLink } from '@/components/mdx/link'
 import { Quote } from '@/components/mdx/quote'
+import { ScreenFigure } from '@/components/mdx/screen-figure'
+import { SelectionField } from '@/components/mdx/selection-field'
 import { Terminal } from '@/components/mdx/terminal'
+import { TrackerWires } from '@/components/mdx/tracker-wires'
 
 /**
  * Required by @next/mdx to render MDX content in the App Router. Only maps
@@ -35,7 +38,10 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     KeyFigure,
     KeyTakeaways,
     Quote,
+    ScreenFigure,
+    SelectionField,
     Terminal,
+    TrackerWires,
     ...components,
   }
 }

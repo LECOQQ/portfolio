@@ -55,6 +55,8 @@ const TRANSLATABLE_FIELDS = [
   'mentions',
   'why',
   'whyAnswer',
+  'screens',
+  'guides',
   'decisionsIntro',
   'decisions',
   'highlights',

@@ -12,7 +12,7 @@ site: 'https://lecoqq.github.io/qbit-ops/fr/'
 applicationCategory: 'DeveloperApplication'
 operatingSystem: 'Linux, macOS'
 cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
-coverAlt: 'Le TUI de qbit-ops ouvert sur un ordinateur portable : transferts, trackers et état de la session.'
+coverAlt: 'Le TUI de qbit-ops ouvert sur un ordinateur portable : un globe où s’allument les pays des pairs, les débits et l’état de la bibliothèque.'
 featured: true
 spotlight: true
 indicators:
@@ -34,37 +34,87 @@ logo:
 demo:
   src: '/videos/projects/qbit-ops/qbit-ops-demo.mp4'
   poster: '/images/projects/qbit-ops/qbit-ops-demo-poster.webp'
-  alt: 'Démo animée : un transfert en cours, un filtre appliqué, puis un aperçu de pause groupée abandonné sans rien modifier.'
+  alt: 'Démo animée : le globe des pairs tourne, trois torrents sont mis en pause puis repris par une annulation, puis viennent la carte du disque, l’historique et les thèmes.'
 why: |
   Un homelab finit toujours par héberger un qBittorrent, puis des centaines de torrents.
   Une plateforme ferme : il faut changer un tracker partout.
   Une passkey change : il faut la remplacer à la chaîne.
   Un script de ménage déraille : la bibliothèque entière disparaît.
 whyAnswer: 'qbit-ops est ma réponse à ces problèmes.'
+screens:
+  - name: 'Vue d’ensemble'
+    body: 'D’où viennent vos torrents, où ils repartent, pays par pays. Et ce qui demande votre attention, avant tout le reste.'
+    image:
+      src: '/images/projects/qbit-ops/page-overview.avif'
+      alt: 'Vue d’ensemble : un globe où s’allument les pays des pairs, les débits d’envoi et de réception, les torrents à regarder et l’espace libre.'
+  - name: 'Torrents'
+    body: 'Toute la bibliothèque, ce qui bouge en premier. On cherche, on sélectionne, on agit.'
+    image:
+      src: '/images/projects/qbit-ops/page-torrents.avif'
+      alt: 'Liste des torrents : taille, état, débit en petites vagues, ratio et catégorie de chacun.'
+  - name: 'Trackers'
+    body: 'Qui répond, qui se tait, et les torrents qu’un tracker ne reconnaît plus.'
+    image:
+      src: '/images/projects/qbit-ops/page-trackers.avif'
+      alt: 'Liste des trackers, avec le détail de celui qui ne reconnaît plus deux torrents.'
+  - name: 'Espace'
+    body: 'Ce qui occupe le disque, à l’échelle. Et la place qu’une suppression rendrait.'
+    image:
+      src: '/images/projects/qbit-ops/page-space.avif'
+      alt: 'Carte du disque : chaque torrent est un bloc à sa taille, coloré selon ce qu’il fait.'
+  - name: 'Historique'
+    body: 'Un an de partage, jour après jour, et ce qui s’est passé entre-temps.'
+    image:
+      src: '/images/projects/qbit-ops/page-history.avif'
+      alt: 'Calendrier d’un an d’envois, suivi du journal des arrivées, des changements et des pannes.'
+guides:
+  - title: 'Ma passkey a changé'
+    body: 'La remplacer sur tous les torrents, sans toucher aux autres trackers.'
+    href: 'https://lecoqq.github.io/qbit-ops/fr/recettes/changer-sa-passkey/'
+  - title: 'Un tracker a déménagé'
+    body: 'Passer à la nouvelle adresse, ou garder les deux le temps de la transition.'
+    href: 'https://lecoqq.github.io/qbit-ops/fr/recettes/tracker-demenage/'
+  - title: 'Mon disque est plein'
+    body: 'Retrouver ce qui a assez partagé, et le supprimer sans surprise.'
+    href: 'https://lecoqq.github.io/qbit-ops/fr/recettes/liberer-de-la-place/'
 decisionsIntro: 'Avant tout, un outil qu’on a envie d’utiliser.'
 decisions:
   - title: 'Dry-run par défaut'
     body: 'Toute commande mutative tourne d’abord à blanc : on vérifie ce qu’elle ferait, puis on la lance pour de bon. Un geste de plus, un homelab de sauvé.'
     image:
-      src: '/images/projects/qbit-ops/preview.webp'
-      alt: 'Aperçu figé d’une action groupée : cinq torrents sélectionnés, quatre à mettre en pause, un déjà arrêté et donc ignoré.'
+      src: '/images/projects/qbit-ops/pause.webp'
+      alt: 'Aperçu d’une pause groupée : trois torrents choisis, leur taille, et rien de fait avant la touche entrée.'
   - title: 'Une friction à la mesure du risque'
-    body: 'Mettre cent torrents en pause passe sans question ; remplacer une passkey ou supprimer exige une confirmation. Garder son attention pour les décisions qui comptent.'
+    body: 'Une pause tient en une ligne. Une suppression dit ce qui part, ce qui reste et la place rendue. Garder son attention pour les décisions qui comptent.'
     image:
-      src: '/images/projects/qbit-ops/details.webp'
-      alt: 'Détail d’un torrent, trackers inclus, avec l’état d’annonce de chaque adresse.'
+      src: '/images/projects/qbit-ops/delete.webp'
+      alt: 'Fenêtre de suppression : les trois torrents nommés, puis le choix entre garder les fichiers ou les supprimer, avec la place libérée.'
+  - title: 'Une erreur se rattrape'
+    body: 'Chaque changement laisse une trace. Deux touches, et la pause, la catégorie ou la limite de vitesse revient comme avant. Ce qui ne se rattrape pas, l’outil le dit avant.'
+    image:
+      src: '/images/projects/qbit-ops/undo.webp'
+      alt: 'Fenêtre d’annulation : trois torrents mis en pause, prêts à repartir.'
+  - title: 'Dire la place vraiment rendue'
+    body: 'Un même fichier vit souvent à deux endroits du disque : supprimer le torrent n’en libère alors rien. qbit-ops le vérifie et annonce le vrai chiffre.'
+    image:
+      src: '/images/projects/qbit-ops/space.webp'
+      alt: 'Carte du disque, avec sous elle la place qu’une suppression du torrent choisi rendrait.'
   - title: 'Un CLI pour automatiser'
-    body: 'Chaque action existe en ligne de commande, avec des sorties JSON et des codes de retour fiables. Tout est là pour que vous inventiez la suite.'
+    body: 'Chaque action existe en ligne de commande, avec des filtres qui se combinent, des sorties JSON et des codes de retour fiables. Tout est là pour que vous inventiez la suite.'
     terminal:
       - '# Repérer, vérifier, puis agir'
       - '$ qbit-ops torrents list --tracker-health critical --format json'
       - '$ qbit-ops torrents pause --category sonarr'
       - '$ qbit-ops torrents pause --category sonarr --no-dry-run'
+      - ''
+      - '# Chaque filtre resserre la sélection'
+      - '$ qbit-ops torrents delete --ratio-min 2 --exclude-tag keep'
+    terminalBackdrop: '/images/projects/qbit-ops/terminal-backdrop.webp'
   - title: 'Une ligne de commande n’a pas à être laide'
-    body: 'Une interface dans le terminal montre toute la bibliothèque d’un coup d’œil et se pilote au clavier, sans quitter la ligne de commande.'
+    body: 'Un globe, des vagues de débit, sept thèmes : une interface dans le terminal qu’on laisse ouverte pour le plaisir, et qui se pilote entièrement au clavier.'
     image:
-      src: '/images/projects/qbit-ops/overview.webp'
-      alt: 'Vue d’ensemble : débit du transfert seconde par seconde, répartition par tracker et état de la session.'
+      src: '/images/projects/qbit-ops/themes.webp'
+      alt: 'La vue d’ensemble en sept bandes, une par thème, du bleu nuit au papier clair.'
   - title: 'Prêt pour les agents'
     body: 'Un serveur MCP expérimental permet à vos agents d’interagir avec votre bibliothèque. Parce que parler à son serveur devrait être aussi simple qu’une conversation.'
     visual:

@@ -15,13 +15,22 @@ import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const DEFAULT_ROOT = 'public'
-const IMAGE_EXTENSIONS = new Set(['.avif', '.jpeg', '.jpg', '.png', '.webp'])
+const IMAGE_EXTENSIONS = new Set([
+  '.avif',
+  '.ico',
+  '.jpeg',
+  '.jpg',
+  '.png',
+  '.webp',
+])
 const STRIP_COMMAND = 'make images-strip'
 
 const PNG_SIGNATURE = Buffer.from([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
 ])
 const PNG_METADATA_CHUNKS = new Set(['tEXt', 'iTXt', 'zTXt', 'eXIf'])
+const ICO_HEADER = Buffer.from([0, 0, 1, 0])
+const BITMAP_HEADER_SIZE = Buffer.from([40, 0, 0, 0])
 const EXIF_HEADER = 'Exif\0\0'
 const XMP_HEADER = 'http://ns.adobe.com/xap/1.0/\0'
 
@@ -147,6 +156,58 @@ function avifLabels(buffer) {
   return labels
 }
 
+/**
+ * The images of an icon file, in the order of its directory. The directory and
+ * the images must fill the file, so that no byte goes unread.
+ */
+function icoImages(buffer) {
+  if (buffer.length < 6 || !buffer.subarray(0, 4).equals(ICO_HEADER)) {
+    return null
+  }
+  const directoryEnd = 6 + 16 * buffer.readUInt16LE(4)
+  if (directoryEnd > buffer.length) return null
+  const entries = []
+  for (let entry = 6; entry < directoryEnd; entry += 16) {
+    const start = buffer.readUInt32LE(entry + 12)
+    entries.push({ start, end: start + buffer.readUInt32LE(entry + 8) })
+  }
+  let offset = directoryEnd
+  for (const { start, end } of entries.toSorted((a, b) => a.start - b.start)) {
+    if (start !== offset) return null
+    offset = end
+  }
+  if (offset !== buffer.length) return null
+  const images = entries.map(({ start, end }) => buffer.subarray(start, end))
+  return images.every((image) => isPng(image) || isBitmap(image))
+    ? images
+    : null
+}
+
+function isPng(image) {
+  return image.subarray(0, 8).equals(PNG_SIGNATURE)
+}
+
+/** The other format of an icon entry: its header has no field for text. */
+function isBitmap(image) {
+  return image.subarray(0, 4).equals(BITMAP_HEADER_SIZE)
+}
+
+function stripIco(buffer) {
+  const images = icoImages(buffer)
+  if (!images) throw new Error('not a valid ico file')
+  const directory = Buffer.from(buffer.subarray(0, 6 + 16 * images.length))
+  const kept = images.map((image) =>
+    isPng(image) ? stripMetadata(image, '.png') : image,
+  )
+  let offset = directory.length
+  kept.forEach((image, index) => {
+    directory.writeUInt32LE(image.length, 6 + 16 * index + 8)
+    directory.writeUInt32LE(offset, 6 + 16 * index + 12)
+    offset += image.length
+  })
+  return Buffer.concat([directory, ...kept])
+}
+
 function segmentsOf(buffer, extension) {
   if (extension === '.png') return pngSegments(buffer)
   if (extension === '.jpg' || extension === '.jpeg') return jpegSegments(buffer)
@@ -157,6 +218,11 @@ function segmentsOf(buffer, extension) {
 /** Names of the metadata an image carries, `[]` when it is clean. */
 export function findMetadata(buffer, extension) {
   if (extension === '.avif') return avifLabels(buffer)
+  if (extension === '.ico') {
+    const images = icoImages(buffer)
+    if (!images) throw new Error('not a valid ico file')
+    return images.filter(isPng).flatMap((image) => findMetadata(image, '.png'))
+  }
   const segments = segmentsOf(buffer, extension)
   if (!segments) throw new Error(`not a valid ${extension.slice(1)} file`)
   return segments.flatMap((segment) => (segment.label ? [segment.label] : []))
@@ -167,6 +233,7 @@ export function stripMetadata(buffer, extension) {
   if (extension === '.avif') {
     throw new Error('AVIF metadata cannot be stripped losslessly: re-export it')
   }
+  if (extension === '.ico') return stripIco(buffer)
   const segments = segmentsOf(buffer, extension)
   if (!segments) throw new Error(`not a valid ${extension.slice(1)} file`)
   const kept = Buffer.concat(

@@ -28,6 +28,8 @@ export type ProjectsMessages = {
   /** `{project}` stands for the name of the project. */
   viewSite: string
   why: string
+  screens: string
+  guides: string
   decisions: string
   figures: string
   underTheHood: string
@@ -78,6 +80,8 @@ export const projects = {
     viewCode: 'Voir le code',
     viewSite: 'Voir le site',
     why: 'Pourquoi',
+    screens: 'L’interface',
+    guides: 'Par où commencer',
     decisions: 'Les choix',
     figures: 'En chiffres',
     underTheHood: 'Sous le capot',
@@ -127,6 +131,8 @@ export const projects = {
     viewCode: 'View code',
     viewSite: 'Want to learn more about {project}?',
     why: 'Why',
+    screens: 'The interface',
+    guides: 'Where to start',
     decisions: 'The choices',
     figures: 'In numbers',
     underTheHood: 'Under the hood',

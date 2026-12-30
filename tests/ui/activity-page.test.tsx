@@ -7,6 +7,7 @@ import {
   getActivityJournal,
 } from '@/features/activity/activity'
 import { DEFAULT_LOCALE, ENGLISH_LOCALE } from '@/lib/i18n'
+import { DEFAULT_PAGE_SIZE } from '@/lib/pagination'
 
 describe('activity pages', () => {
   it('lists the journal newest first, one link per release', () => {
@@ -28,8 +29,9 @@ describe('activity pages', () => {
       name: 'Toutes les sorties publiques',
     })
     const links = within(within(region).getByRole('table')).getAllByRole('link')
+    // The journal opens on its first page.
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      journal.map((item) => item.url),
+      journal.slice(0, DEFAULT_PAGE_SIZE).map((item) => item.url),
     )
     expect(links[0]).toHaveAttribute('target', '_blank')
   })

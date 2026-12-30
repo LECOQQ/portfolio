@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ProjectDashboard } from '@/features/projects/ui/project-dashboard'
 import { ProjectPage } from '@/features/projects/ui/project-page'
@@ -83,10 +83,10 @@ describe('project detail page', () => {
     )
     unmount()
 
-    render(await ProjectPage({ slug: 'waitarr' }))
-    expect(
-      screen.queryByRole('link', { name: 'Voir le site' }),
-    ).not.toBeInTheDocument()
+    const withoutSite = { ...getProject('qbit-ops')!, site: undefined }
+    render(<ProjectDashboard project={withoutSite}>{null}</ProjectDashboard>)
+    // By text: a link without an address has no link role, and would go unseen.
+    expect(screen.queryByText('Voir le site')).not.toBeInTheDocument()
   })
 
   it('names the project in the English link to its site', async () => {
@@ -107,6 +107,50 @@ describe('project detail page', () => {
       const link = screen.getByRole('link', { name: mention.label })
       expect(link).toHaveAttribute('href', mention.href)
       expect(link).toHaveAttribute('target', '_blank')
+    }
+  })
+
+  it('shows one screen of the application at a time, by its tab', async () => {
+    const { screens } = getProject('qbit-ops')!
+    expect(screens.length).toBeGreaterThan(1)
+
+    render(await ProjectPage({ slug: 'qbit-ops' }))
+
+    const tabs = within(
+      screen.getByRole('tablist', { name: messages.projects.screens }),
+    ).getAllByRole('tab')
+    expect(tabs.map((tab) => tab.textContent)).toEqual(
+      screens.map(({ name }) => name),
+    )
+    const panel = screen.getByRole('tabpanel', { name: screens[0]!.name })
+    expect(within(panel).getByRole('img')).toHaveAccessibleName(
+      screens[0]!.image.alt,
+    )
+
+    fireEvent.click(tabs[1]!)
+    expect(
+      within(
+        screen.getByRole('tabpanel', { name: screens[1]!.name }),
+      ).getByRole('img'),
+    ).toHaveAccessibleName(screens[1]!.image.alt)
+
+    // The arrows go round, and take the focus with them.
+    fireEvent.keyDown(tabs[1]!, { key: 'ArrowLeft' })
+    fireEvent.keyDown(tabs[0]!, { key: 'ArrowLeft' })
+    expect(tabs.at(-1)).toHaveFocus()
+    expect(tabs.at(-1)).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('leads each problem to the page that solves it', async () => {
+    const { guides } = getProject('qbit-ops')!
+    expect(guides.length).toBeGreaterThan(0)
+
+    render(await ProjectPage({ slug: 'qbit-ops' }))
+
+    for (const guide of guides) {
+      expect(
+        screen.getByRole('link', { name: `${guide.title} ${guide.body}` }),
+      ).toHaveAttribute('href', guide.href)
     }
   })
 

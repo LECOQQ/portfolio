@@ -1,5 +1,53 @@
 [
   {
+    "id": "github:LECOQQ/qbit-ops:v0.9.0",
+    "source": "github",
+    "kind": "release",
+    "project": "qbit-ops",
+    "publishedAt": "2026-12-27T17:41:01Z",
+    "url": "https://github.com/LECOQQ/qbit-ops/releases/tag/v0.9.0",
+    "version": "v0.9.0",
+    "title": {
+      "fr-FR": "📏 Measure Twice, Cut Once"
+    },
+    "description": {
+      "fr-FR": "L’aperçu dit la place vraiment rendue, une suppression garde les fichiers dont un autre torrent se sert & plus de 180 corrections.",
+      "en-US": "The preview tells the space you really get back, a deletion keeps the files another torrent uses & more than 180 fixes."
+    }
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.4.3",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "publishedAt": "2026-12-26T17:53:05Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.4.3",
+    "version": "v0.4.3",
+    "title": {
+      "fr-FR": "🎟️ Now Showing"
+    },
+    "description": {
+      "fr-FR": "Jellyfin 12.3 et 12.4 sont testés à leur tour, sans avertissement inutile au démarrage.",
+      "en-US": "Jellyfin 12.3 and 12.4 are tested too, without a needless warning at startup."
+    }
+  },
+  {
+    "id": "github:LECOQQ/Waitarr:v0.4.2",
+    "source": "github",
+    "kind": "release",
+    "project": "Waitarr",
+    "publishedAt": "2026-12-26T17:13:54Z",
+    "url": "https://github.com/LECOQQ/Waitarr/releases/tag/v0.4.2",
+    "version": "v0.4.2",
+    "title": {
+      "fr-FR": "📋 Continuity"
+    },
+    "description": {
+      "fr-FR": "qBittorrent 5.2 et 5.3 sont testés, sans avertissement inutile au démarrage, et une redirection de HTTPS vers HTTP est refusée.",
+      "en-US": "qBittorrent 5.2 and 5.3 are tested, without a needless warning at startup, and a redirect from HTTPS to plain HTTP is refused."
+    }
+  },
+  {
     "id": "github:LECOQQ/qbit-ops:v0.8.0",
     "source": "github",
     "kind": "release",

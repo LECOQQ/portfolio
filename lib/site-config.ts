@@ -182,7 +182,6 @@ export function createRootMetadata(locale: Locale): Metadata {
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: 'any' },
-        { url: '/favicons/favicon.svg', type: 'image/svg+xml' },
         {
           url: '/favicons/favicon-16x16.png',
           sizes: '16x16',

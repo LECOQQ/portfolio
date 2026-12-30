@@ -39,7 +39,7 @@ ENV SITEMAP_LASTMOD_JSON="$SITEMAP_LASTMOD_JSON"
 COPY . .
 RUN pnpm run build
 RUN test -f out/favicon.ico \
-  && test -f out/favicons/favicon.svg \
+  && test -f out/favicons/favicon-32x32.png \
   && test -f out/robots.txt \
   && test -f out/sitemap.xml
 

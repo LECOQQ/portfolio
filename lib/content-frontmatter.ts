@@ -152,6 +152,8 @@ export const projectDecisionSchema = z.object({
   /** Lines of a terminal drawn in place of an image: `$ ` starts a
    * command, `#` a comment. */
   terminal: z.array(z.string()).min(1).optional(),
+  /** The decorative picture behind that terminal. */
+  terminalBackdrop: z.string().startsWith('/images/').optional(),
   /** A visual composed in code in place of an image: `agents` puts the
    * AI clients of an MCP server around the project's logo, the server's
    * command under it and one of its tools on each wire. */
@@ -176,6 +178,25 @@ export const projectHighlightSchema = z.object({
 })
 
 export type ProjectHighlight = z.infer<typeof projectHighlightSchema>
+
+/** A screen of the application, shown large: its name in the application,
+ * what it tells, and its picture. */
+export const projectScreenSchema = z.object({
+  name: z.string().min(1),
+  body: z.string().min(1),
+  image: projectGalleryItemSchema,
+})
+
+export type ProjectScreen = z.infer<typeof projectScreenSchema>
+
+/** A problem a reader comes with, and the page that solves it. */
+export const projectGuideSchema = z.object({
+  title: z.string().min(1),
+  body: z.string().min(1),
+  href: z.url(),
+})
+
+export type ProjectGuide = z.infer<typeof projectGuideSchema>
 
 export type ProjectIllustration = NonNullable<
   z.infer<typeof projectFrontmatterSchema>['illustration']
@@ -256,6 +277,10 @@ export const projectFrontmatterSchema = baseContentFrontmatterSchema.extend({
   whyAnswer: z.string().min(1).optional(),
   /** Visual under the sheet's header, a GIF allowed; the cover otherwise. */
   demo: projectDemoSchema.optional(),
+  /** The screens of the application, large, after the why. */
+  screens: z.array(projectScreenSchema).default([]),
+  /** The problems it solves, each with the page that says how. */
+  guides: z.array(projectGuideSchema).default([]),
   /** One sentence that opens the decisions. */
   decisionsIntro: z.string().min(1).optional(),
   decisions: z.array(projectDecisionSchema).default([]),

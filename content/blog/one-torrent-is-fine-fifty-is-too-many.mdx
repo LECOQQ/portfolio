@@ -7,7 +7,7 @@ publishedAt: '2026-08-24'
 tags: ['qBittorrent', 'python', 'cli', 'tui', 'homelab']
 type: 'field-report'
 cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
-coverAlt: 'Le TUI de qbit-ops ouvert sur un ordinateur portable : transferts, trackers et état de la session.'
+coverAlt: 'Le TUI de qbit-ops ouvert sur un ordinateur portable : un globe où s’allument les pays des pairs, les débits et l’état de la bibliothèque.'
 ---
 
 Le partage de fichiers entre pairs a plusieurs décennies, et un protocole s'est imposé à tous : [BitTorrent](https://fr.wikipedia.org/wiki/BitTorrent). Les communautés open-source s'en servent depuis toujours pour distribuer ce qu'aucun serveur unique ne pourrait porter - et tout homelab qui se respecte finit par en héberger un morceau.
@@ -60,6 +60,27 @@ Les plus malins d'entre nous se disent alors qu'il est possible de réaliser - o
 
 Suite à un nouveau rebondissement de la scène française, j'ai dû lancer un remplacement de tracker. L'intention était d'ajouter la relève d'un tracker en fin de vie pour avoir une continuité de service fluide. Le résultat de mon script créé à 1h30 du matin ? Le remplacement complet de l'ancien tracker par le nouveau, sur toute la sélection, passkey incluse.
 
+<TrackerWires
+  panels={[
+    {
+      title: 'Ce que je voulais',
+      old: 'live',
+      next: 'live',
+      note: 'Chaque torrent garde son tracker et gagne la relève.',
+    },
+    {
+      title: 'Ce que mon script a fait',
+      old: 'cut',
+      next: 'live',
+      note: 'La relève est là. L’ancien tracker et sa passkey ont disparu.',
+    },
+  ]}
+  oldLabel="en fin de vie"
+  nextLabel="la relève"
+  alt="Deux dessins côte à côte. À gauche, sept torrents reliés à deux trackers. À droite, les mêmes torrents reliés au nouveau tracker seulement, les fils vers l’ancien sont coupés."
+  description="Ajouter ou remplacer : la différence, vue des torrents."
+/>
+
 Je me suis donc retrouvé, en pleine nuit, à devoir récupérer l'ancienne passkey, puis à reconstruire à la main, torrent par torrent, ce qui a été écrasé en une seconde.
 Rien n'était perdu définitivement - si ce n'est le temps passé - mais rien ne m'avait prévenu, rien ne m'avait protégé. Et c'est là que je me suis rendu compte qu'il y avait un problème à adresser pour les prochaines fois où j'en aurais besoin.
 
@@ -99,6 +120,15 @@ with_data False
 status    PREVIEW (dry-run)`}
 />
 
+<SelectionField
+  total={1200}
+  selected={380}
+  totalLabel="1 200 torrents, un point chacun"
+  selectedLabel="380 choisis par les trois filtres"
+  alt="Une grille de 1 200 points, un par torrent, dont 380 sont allumés."
+  description="Ce que l’aperçu compte, dessiné à l’échelle : rien n’a encore bougé."
+/>
+
 On voit ici le cas d'une suppression en masse : rien n'est supprimé.
 On lit `380`, on décide si ce nombre ressemble à ce qu'on attendait en demandant la sélection, et **c'est exactement sur cet échantillon-là** que qbit-ops
 s'exécutera quand on ajoutera `--no-dry-run`. Pas une nouvelle analyse,
@@ -113,6 +143,36 @@ celui qu'il vous a montré. On se retrouve donc ici clairement devant ce qu'il v
 La leçon de ma mauvaise aventure tient dans une distinction que
 l'interface web ne fait pas et que la plupart des scripts ne font pas
 non plus : **ajouter un tracker ne veut pas dire remplacer un tracker.**
+
+<TrackerWires
+  panels={[
+    {
+      title: 'add-if-present',
+      command: true,
+      old: 'live',
+      next: 'live',
+      note: 'Le nouveau s’ajoute à côté de l’ancien.',
+    },
+    {
+      title: 'replace',
+      command: true,
+      old: 'cut',
+      next: 'live',
+      note: 'Le nouveau prend la place de l’ancien.',
+    },
+    {
+      title: 'remove',
+      command: true,
+      old: 'cut',
+      next: 'none',
+      note: 'L’ancien s’en va, sans relève.',
+    },
+  ]}
+  oldLabel="ancien"
+  nextLabel="nouveau"
+  alt="Trois dessins : avec add-if-present, les torrents sont reliés aux deux trackers ; avec replace, au nouveau seulement ; avec remove, l’ancien est coupé et rien ne le remplace."
+  description="Trois commandes, trois câblages."
+/>
 
 Ce sont deux commandes différentes, portant deux noms différents, parce
 que se tromper entre les deux coûte une passkey - et le temps passé à le faire torrent après torrent (ce n'est pas insignifiant !).
@@ -168,7 +228,10 @@ Cette asymétrie est exactement ce que ma mésaventure m'a coûté. La
 lire avant d'appliquer, plutôt que de la découvrir après, est tout ce que
 je demandais à un outil.
 
-Et pour retirer un tracker définitivement, aucun secret n'est nécessaire
+Et si seule votre passkey a changé, une commande la
+[remplace sur tous vos torrents](https://lecoqq.github.io/qbit-ops/fr/recettes/changer-sa-passkey/).
+
+Enfin, pour retirer un tracker définitivement, aucun secret n'est nécessaire
 du tout :
 
 <Terminal
@@ -182,6 +245,14 @@ status          PREVIEW (dry-run)`}
 />
 
 Et voilà !
+
+<ScreenFigure
+  src="/images/projects/qbit-ops/tracker-silent.avif"
+  alt="La page Trackers de qbit-ops : huit trackers, et le détail de celui qui ne répond plus à ses sept torrents."
+  description="Aujourd’hui, l’interface le montre d’elle-même : le tracker muet, ses torrents, et de quoi le remplacer."
+  width={1920}
+  height={1290}
+/>
 
 ## Mais les trackers n'étaient pas le seul problème...
 

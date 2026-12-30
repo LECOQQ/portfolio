@@ -5,9 +5,11 @@ import {
   type ProjectDecision,
   type ProjectDemo,
   type ProjectGalleryItem,
+  type ProjectGuide,
   type ProjectHighlight,
   type ProjectIllustration,
   type ProjectIndicator,
+  type ProjectScreen,
   type ProjectStatus,
   type ProjectType,
 } from '@/lib/content-frontmatter'
@@ -66,6 +68,8 @@ export type Project = {
   why?: string | undefined
   whyAnswer?: string | undefined
   demo?: ProjectDemo | undefined
+  screens: ProjectScreen[]
+  guides: ProjectGuide[]
   decisionsIntro?: string | undefined
   decisions: ProjectDecision[]
   highlights: ProjectHighlight[]
@@ -148,6 +152,8 @@ function loadProjects(locale: Locale = DEFAULT_LOCALE): Project[] {
         why: frontmatter.why,
         whyAnswer: frontmatter.whyAnswer,
         demo: frontmatter.demo,
+        screens: frontmatter.screens,
+        guides: frontmatter.guides,
         decisionsIntro: frontmatter.decisionsIntro,
         decisions: frontmatter.decisions,
         highlights: frontmatter.highlights,

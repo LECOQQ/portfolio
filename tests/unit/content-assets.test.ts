@@ -1,6 +1,7 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { responsiveImageConfig } from '@/config/responsive-images.mjs'
 import { getBlogPosts } from '@/features/blog/application/posts'
 import { getProjects } from '@/features/projects/application/projects'
 import { getAbout } from '@/features/resume/application/about'
@@ -34,10 +35,17 @@ function collectAssetPaths(): { source: string; path: string }[] {
         `projects/${project.slug} (${locale}) demo poster`,
         project.demo?.poster,
       )
+      for (const screen of project.screens) {
+        add(`projects/${project.slug} (${locale}) screen`, screen.image.src)
+      }
       for (const decision of project.decisions) {
         add(
           `projects/${project.slug} (${locale}) decision`,
           decision.image?.src,
+        )
+        add(
+          `projects/${project.slug} (${locale}) terminal backdrop`,
+          decision.terminalBackdrop,
         )
       }
     }
@@ -91,6 +99,21 @@ describe('referenced assets', () => {
       missing.map(({ source, path }) => `${source}: ${path}`),
       'referenced assets missing from public/',
     ).toEqual([])
+  })
+
+  it('keeps every screen within the byte budget, hidden tabs included', () => {
+    // The build only weighs the images of the exported HTML, where a gallery
+    // holds its first screen alone.
+    const heavy = locales
+      .flatMap((locale) => getProjects(locale))
+      .flatMap((project) => project.screens.map(({ image }) => image.src))
+      .filter(
+        (src) =>
+          statSync(join(PUBLIC_DIR, src)).size >
+          responsiveImageConfig.maxVariantBytes,
+      )
+
+    expect(heavy).toEqual([])
   })
 
   it('keeps every referenced asset site-absolute', () => {

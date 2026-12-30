@@ -3,6 +3,7 @@ import { evaluateSync } from '@mdx-js/mdx'
 import type { MDXComponents } from 'mdx/types'
 import {
   Children,
+  type ComponentProps,
   type ComponentPropsWithoutRef,
   isValidElement,
   type ReactNode,
@@ -10,6 +11,8 @@ import {
 import * as runtime from 'react/jsx-runtime'
 import { isCalloutKind } from '@/components/mdx/callout'
 import { FOOTNOTES_LABEL_ID } from '@/components/mdx/footnotes'
+import type { SelectionField } from '@/components/mdx/selection-field'
+import type { TrackerWires } from '@/components/mdx/tracker-wires'
 import type { FeedArticle } from '@/features/blog/application/feed'
 import { toHtml } from '@/features/blog/ui/html-string'
 import { getUiMessages } from '@/lib/i18n-messages'
@@ -28,6 +31,23 @@ type SectionProps = ComponentPropsWithoutRef<'section'> & {
 type BlockquoteProps = ComponentPropsWithoutRef<'blockquote'> & {
   /** Set by lib/remark-callouts.mjs on a GitHub alert (`> [!NOTE]`). */
   'data-callout'?: string
+}
+
+function FeedFigure({
+  src,
+  alt,
+  description,
+}: {
+  src: string
+  alt: string
+  description: string
+}) {
+  return (
+    <figure>
+      <img src={src} alt={alt} />
+      <figcaption>{description}</figcaption>
+    </figure>
+  )
 }
 
 /**
@@ -134,19 +154,26 @@ function createFeedComponents(locale: FeedArticle['locale']): MDXComponents {
         {children}
       </>
     ),
-    EditorialImage: ({
-      src,
-      alt,
-      description,
-    }: {
-      src: string
-      alt: string
-      description: string
-    }) => (
-      <figure>
-        <img src={src} alt={alt} />
-        <figcaption>{description}</figcaption>
-      </figure>
+    EditorialImage: FeedFigure,
+    ScreenFigure: FeedFigure,
+    // The two drawings are SVG set by the site's styles: a reader gets what
+    // they say.
+    SelectionField: ({
+      totalLabel,
+      selectedLabel,
+    }: ComponentProps<typeof SelectionField>) => (
+      <p>
+        {totalLabel}. <strong>{selectedLabel}.</strong>
+      </p>
+    ),
+    TrackerWires: ({ panels }: ComponentProps<typeof TrackerWires>) => (
+      <ul>
+        {panels.map(({ title, command, note }) => (
+          <li key={title}>
+            {command ? <code>{title}</code> : <strong>{title}</strong>}. {note}
+          </li>
+        ))}
+      </ul>
     ),
   }
 }

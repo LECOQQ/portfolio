@@ -12,7 +12,7 @@ site: 'https://lecoqq.github.io/qbit-ops/'
 applicationCategory: 'DeveloperApplication'
 operatingSystem: 'Linux, macOS'
 cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
-coverAlt: 'The qbit-ops TUI open on a laptop: transfers, trackers and session state.'
+coverAlt: 'The qbit-ops TUI open on a laptop: a globe lit by the countries of the peers, the speeds and the state of the library.'
 featured: true
 spotlight: true
 indicators:
@@ -34,37 +34,87 @@ logo:
 demo:
   src: '/videos/projects/qbit-ops/qbit-ops-demo.mp4'
   poster: '/images/projects/qbit-ops/qbit-ops-demo-poster.webp'
-  alt: 'Animated demo: a transfer running, a filter applied, then a bulk pause preview dismissed without changing anything.'
+  alt: 'Animated demo: the globe of peers turns, three torrents are paused then started again by an undo, then come the disk map, the history and the themes.'
 why: |
   Every homelab ends up hosting a qBittorrent, then hundreds of torrents.
   A site shuts down: its tracker has to change everywhere.
   A passkey changes: it has to be replaced, torrent after torrent.
   A cleanup script goes off the rails: the whole library is gone.
 whyAnswer: 'qbit-ops is my answer to these problems.'
+screens:
+  - name: 'Overview'
+    body: 'Where your torrents come from and where they go, country by country. And what needs you, before anything else.'
+    image:
+      src: '/images/projects/qbit-ops/page-overview.avif'
+      alt: 'Overview: a globe lit by the countries of the peers, upload and download speeds, the torrents to look at and the free space.'
+  - name: 'Torrents'
+    body: 'The whole library, what moves first. Search, select, act.'
+    image:
+      src: '/images/projects/qbit-ops/page-torrents.avif'
+      alt: 'The list of torrents: size, state, speed as small waves, ratio and category of each.'
+  - name: 'Trackers'
+    body: 'Who answers, who went quiet, and the torrents a tracker no longer knows.'
+    image:
+      src: '/images/projects/qbit-ops/page-trackers.avif'
+      alt: 'The list of trackers, with the detail of one that no longer knows two torrents.'
+  - name: 'Space'
+    body: 'What fills the disk, drawn to scale. And the room a deletion would give back.'
+    image:
+      src: '/images/projects/qbit-ops/page-space.avif'
+      alt: 'Map of the disk: each torrent is a block of its size, coloured by what it is doing.'
+  - name: 'History'
+    body: 'A year of sharing, day after day, and what happened along the way.'
+    image:
+      src: '/images/projects/qbit-ops/page-history.avif'
+      alt: 'Calendar of a year of uploads, then the journal of arrivals, changes and failures.'
+guides:
+  - title: 'My passkey changed'
+    body: 'Replace it on every torrent, without touching the other trackers.'
+    href: 'https://lecoqq.github.io/qbit-ops/recipes/change-passkey/'
+  - title: 'A tracker has moved'
+    body: 'Switch to the new address, or keep both during the move.'
+    href: 'https://lecoqq.github.io/qbit-ops/recipes/tracker-moved/'
+  - title: 'My disk is full'
+    body: 'Find what has shared enough, and delete it without a surprise.'
+    href: 'https://lecoqq.github.io/qbit-ops/recipes/free-space/'
 decisionsIntro: 'Above all, a tool you want to use.'
 decisions:
   - title: 'Dry run by default'
     body: 'Every command that changes something runs dry first: you check what it would do, then run it for real. One more step, one homelab saved.'
     image:
-      src: '/images/projects/qbit-ops/preview.webp'
-      alt: 'Frozen preview of a bulk action: five torrents selected, four to pause, one already stopped and so skipped.'
+      src: '/images/projects/qbit-ops/pause.webp'
+      alt: 'Preview of a bulk pause: three torrents selected, their size, and nothing done before the enter key.'
   - title: 'Friction that matches the risk'
-    body: 'Pausing a hundred torrents goes through without a question; replacing a passkey or deleting asks for a confirmation. Save your attention for the decisions that matter.'
+    body: 'A pause takes one line. A deletion says what goes, what stays and the room you get back. Save your attention for the decisions that matter.'
     image:
-      src: '/images/projects/qbit-ops/details.webp'
-      alt: 'A torrent in detail, trackers included, with the announce status of each address.'
+      src: '/images/projects/qbit-ops/delete.webp'
+      alt: 'The deletion window: the three torrents by name, then the choice to keep the files or delete them, with the space freed.'
+  - title: 'Mistakes can be undone'
+    body: 'Every change leaves a record. Two keys, and the pause, the category or the speed limit goes back to what it was. What cannot be undone, the tool says first.'
+    image:
+      src: '/images/projects/qbit-ops/undo.webp'
+      alt: 'The undo window: three paused torrents, ready to start again.'
+  - title: 'The space you really get back'
+    body: 'The same file often lives in two places on the disk, and then deleting the torrent frees nothing. qbit-ops checks, and gives you the real number.'
+    image:
+      src: '/images/projects/qbit-ops/space.webp'
+      alt: 'Map of the disk, with the space that deleting the selected torrent would free under it.'
   - title: 'A CLI to automate'
-    body: 'Every action exists on the command line, with JSON output and reliable exit codes. Everything is there for you to invent what comes next.'
+    body: 'Every action exists on the command line, with filters that combine, JSON output and reliable exit codes. Everything is there for you to invent what comes next.'
     terminal:
       - '# Spot, check, then act'
       - '$ qbit-ops torrents list --tracker-health critical --format json'
       - '$ qbit-ops torrents pause --category sonarr'
       - '$ qbit-ops torrents pause --category sonarr --no-dry-run'
+      - ''
+      - '# Each filter narrows the selection'
+      - '$ qbit-ops torrents delete --ratio-min 2 --exclude-tag keep'
+    terminalBackdrop: '/images/projects/qbit-ops/terminal-backdrop.webp'
   - title: 'A command line doesn’t have to be ugly'
-    body: 'A terminal interface shows the whole library at a glance and is driven from the keyboard, without leaving the command line.'
+    body: 'A globe, waves of traffic, seven themes: a terminal interface you leave open for the pleasure of it, driven entirely from the keyboard.'
     image:
-      src: '/images/projects/qbit-ops/overview.webp'
-      alt: 'Overview: transfer speed second by second, split by tracker, and session state.'
+      src: '/images/projects/qbit-ops/themes.webp'
+      alt: 'The overview in seven bands, one per theme, from midnight blue to light paper.'
   - title: 'Ready for agents'
     body: 'An experimental MCP server lets your agents work with your library. Because talking to your server should be as simple as a conversation.'
     visual:

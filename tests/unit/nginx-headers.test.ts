@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
@@ -212,6 +212,43 @@ describe('Other server settings', () => {
 
     expect(types).toContain('text/xml')
     expect(types).toContain('application/xml')
+  })
+
+  it('relays the sitemap of each project site, and resolves its host per request', () => {
+    const relay = blocks.find((block) => block.name.includes('/sitemaps/'))!
+    const path = new RegExp(
+      relay.name.replace('location ~ ', '').replace('(?<project>', '('),
+    )
+    const sites = readdirSync('content/projects')
+      .filter((file) => file.endsWith('.en.mdx'))
+      .flatMap(
+        (file) =>
+          /^site: 'https:\/\/lecoqq\.github\.io\/([^/]+)\/'$/m.exec(
+            readFileSync(`content/projects/${file}`, 'utf8'),
+          )?.[1] ?? [],
+      )
+
+    expect(sites).toEqual(['qbit-ops', 'Waitarr'])
+    for (const site of sites) {
+      expect(path.exec(`/sitemaps/${site}.xml`)?.[1]).toBe(site)
+    }
+    expect(path.test('/sitemaps/other.xml')).toBe(false)
+    // A name written in proxy_pass is resolved at start: without DNS, nginx
+    // would not start and the whole site would be down. A name in a variable
+    // needs the resolver, without which every request fails.
+    expect(relay.directives).toContain(
+      'resolver 127.0.0.11 valid=300s ipv6=off',
+    )
+    expect(relay.directives).toContain('set $project_host lecoqq.github.io')
+    expect(relay.directives).toContain(
+      'proxy_pass https://$project_host/$project/sitemap.xml',
+    )
+    expect(relay.directives).toContain('proxy_ssl_verify on')
+    expect(relay.directives).toContain('proxy_pass_request_headers off')
+    // Of two policies the browser keeps the first, which is the relayed one.
+    expect(relay.directives).toContain(
+      'proxy_hide_header Strict-Transport-Security',
+    )
   })
 
   it('redirects with a relative Location, whatever the proxy in front does with TLS', () => {

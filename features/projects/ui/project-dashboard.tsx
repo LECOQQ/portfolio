@@ -13,6 +13,7 @@ import { getProjectFigures } from '@/features/projects/ui/project-figures'
 import { ProjectStatusBadge } from '@/features/projects/ui/project-status'
 import { DecisionsCarousel } from '@/features/projects/ui/decisions-carousel'
 import { DemoVideo } from '@/features/projects/ui/demo-video'
+import { ScreensGallery } from '@/features/projects/ui/screens-gallery'
 import { ThrottleVisual } from '@/features/projects/ui/throttle-visual'
 import type { ProjectDemo } from '@/lib/content-frontmatter'
 import { DEFAULT_LOCALE, localizePath, type Locale } from '@/lib/i18n'
@@ -353,6 +354,20 @@ export function ProjectDashboard({
           </section>
         ) : null}
 
+        {project.screens.length > 0 ? (
+          <section aria-labelledby="project-screens" className="mt-28">
+            <h2 id="project-screens" className={SECTION_TITLE_CLASSNAME}>
+              {messages.screens}
+            </h2>
+            <div className="mt-8">
+              <ScreensGallery
+                screens={project.screens}
+                label={messages.screens}
+              />
+            </div>
+          </section>
+        ) : null}
+
         {project.decisions.length > 0 ? (
           <section aria-labelledby="project-decisions" className="mt-28">
             {/* The intro follows the title on its line, as an aside. */}
@@ -384,6 +399,40 @@ export function ProjectDashboard({
                 }}
               />
             </div>
+          </section>
+        ) : null}
+
+        {project.guides.length > 0 ? (
+          <section aria-labelledby="project-guides" className="mt-28">
+            <h2 id="project-guides" className={SECTION_TITLE_CLASSNAME}>
+              {messages.guides}
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+              {project.guides.map((guide) => (
+                <li key={guide.href}>
+                  <a
+                    href={guide.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-umami-event="project-guide-click"
+                    data-umami-event-project={project.slug}
+                    className="group/guide focus-visible:ring-site-accent/40 flex h-full flex-col rounded-2xl border border-white/8 bg-white/4 p-6 transition-colors duration-300 hover:border-white/20 focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    <h3 className="font-identity text-site-foreground text-lg leading-snug font-semibold tracking-tight text-pretty">
+                      {guide.title}
+                    </h3>
+                    <p className="text-site-foreground/65 mt-2 mb-5 leading-relaxed text-pretty">
+                      {guide.body}
+                    </p>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      size={18}
+                      className="text-site-accent mt-auto transition-transform duration-300 group-hover/guide:translate-x-0.5 group-hover/guide:-translate-y-0.5 motion-reduce:transition-none"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

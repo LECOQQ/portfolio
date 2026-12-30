@@ -74,6 +74,24 @@ const SAMPLES: Omit<EditorialSample, 'mdx'>[] = [
     note: 'width et height sont les dimensions réelles du fichier.',
     source: 'components/mdx/editorial-image.tsx',
   },
+  {
+    id: 'screen-figure',
+    title: 'Capture d’application',
+    note: 'Plus large que le texte, pour que celui de l’écran se lise. width et height sont les dimensions réelles du fichier.',
+    source: 'components/mdx/screen-figure.tsx',
+  },
+  {
+    id: 'selection-field',
+    title: 'Sélection à l’échelle',
+    note: 'Un point par élément, ceux qui sont choisis allumés : le nombre se voit au lieu de se lire.',
+    source: 'components/mdx/selection-field.tsx',
+  },
+  {
+    id: 'tracker-wires',
+    title: 'Torrents et trackers',
+    note: 'Deux ou trois situations côte à côte. old et next valent live, cut ou none ; command écrit le titre comme une commande.',
+    source: 'components/mdx/tracker-wires.tsx',
+  },
 ]
 
 export function readEditorialSamples(): EditorialSample[] {

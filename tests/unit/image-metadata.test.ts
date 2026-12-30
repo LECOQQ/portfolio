@@ -60,6 +60,35 @@ async function pngWithText(type: 'tEXt' | 'iTXt' | 'zTXt') {
   ])
 }
 
+/** An icon file: its directory, then one image per entry. */
+function icoOf(images: Buffer[]) {
+  const directory = Buffer.alloc(6 + 16 * images.length)
+  directory.writeUInt16LE(1, 2)
+  directory.writeUInt16LE(images.length, 4)
+  let offset = directory.length
+  images.forEach((image, index) => {
+    const entry = 6 + 16 * index
+    directory[entry] = 16
+    directory[entry + 1] = 16
+    directory.writeUInt32LE(image.length, entry + 8)
+    directory.writeUInt32LE(offset, entry + 12)
+    offset += image.length
+  })
+  return Buffer.concat([directory, ...images])
+}
+
+/** The images of an icon file, read where its directory places them. */
+function icoImages(ico: Buffer) {
+  return Array.from({ length: ico.readUInt16LE(4) }, (_, index) => {
+    const entry = 6 + 16 * index
+    const start = ico.readUInt32LE(entry + 12)
+    return ico.subarray(start, start + ico.readUInt32LE(entry + 8))
+  })
+}
+
+/** The start of a bitmap entry: older icon files hold no PNG. */
+const BITMAP = Buffer.concat([Buffer.from([40, 0, 0, 0]), Buffer.alloc(60)])
+
 async function pixels(image: Buffer) {
   return (await sharp(image).raw().toBuffer({ resolveWithObject: true })).data
 }
@@ -106,6 +135,55 @@ describe('findMetadata', () => {
     expect(findMetadata(image, extension)).toEqual([])
   })
 
+  it('finds the metadata of any PNG held by an icon file', async () => {
+    const clean = await canvas().png().toBuffer()
+    const ico = icoOf([BITMAP, clean, await pngWithText('tEXt')])
+    expect(findMetadata(ico, '.ico')).toEqual(['PNG tEXt chunk'])
+  })
+
+  it('accepts a clean icon file', async () => {
+    const ico = icoOf([BITMAP, await canvas().png().toBuffer()])
+    expect(findMetadata(ico, '.ico')).toEqual([])
+  })
+
+  it.each([
+    ['cut short', (ico: Buffer) => ico.subarray(0, ico.length - 5)],
+    ['cut in its directory', (ico: Buffer) => ico.subarray(0, 12)],
+    [
+      'followed by other bytes',
+      (ico: Buffer) => Buffer.concat([ico, Buffer.from('note')]),
+    ],
+  ])('refuses an icon file %s', async (_, damage) => {
+    const ico = icoOf([await canvas().png().toBuffer()])
+    expect(() => findMetadata(damage(ico), '.ico')).toThrow(
+      'not a valid ico file',
+    )
+  })
+
+  it.each([
+    ['into its directory', 0],
+    ['on another entry', 6 + 16 * 2],
+    ['outside the file', 1_000_000],
+  ])('refuses an icon file whose entry points %s', async (_, offset) => {
+    const ico = icoOf([
+      await canvas().png().toBuffer(),
+      await pngWithText('tEXt'),
+    ])
+    ico.writeUInt32LE(offset, 6 + 16 + 12)
+    expect(() => findMetadata(ico, '.ico')).toThrow('not a valid ico file')
+    expect(() => stripMetadata(ico, '.ico')).toThrow('not a valid ico file')
+  })
+
+  it('refuses an icon file that holds another format', async () => {
+    const jpeg = await canvas()
+      .withExif({ IFD0: { Copyright: 'someone' } })
+      .jpeg()
+      .toBuffer()
+    expect(() => findMetadata(icoOf([jpeg]), '.ico')).toThrow(
+      'not a valid ico file',
+    )
+  })
+
   it('refuses a truncated file instead of calling it clean', async () => {
     const png = await pngWithText('tEXt')
     expect(() => findMetadata(png.subarray(0, png.length - 5), '.png')).toThrow(
@@ -146,6 +224,27 @@ describe('stripMetadata', () => {
       expect(await pixels(clean)).toEqual(await pixels(dirty))
     },
   )
+
+  it('drops the metadata of an icon file and keeps every image in its place', async () => {
+    const clean = await canvas().png().toBuffer()
+    const dirty = icoOf([await pngWithText('tEXt'), BITMAP, clean])
+
+    const stripped = stripMetadata(dirty, '.ico')
+
+    expect(findMetadata(stripped, '.ico')).toEqual([])
+    expect(icoImages(stripped)).toEqual([clean, BITMAP, clean])
+  })
+
+  it('reads an icon file whose images do not follow the directory order', async () => {
+    const clean = await canvas().png().toBuffer()
+    const ico = icoOf([clean, await pngWithText('tEXt')])
+    const first = Buffer.from(ico.subarray(6, 22))
+    ico.copy(ico, 6, 22, 38)
+    first.copy(ico, 22)
+
+    expect(findMetadata(ico, '.ico')).toEqual(['PNG tEXt chunk'])
+    expect(icoImages(stripMetadata(ico, '.ico'))).toEqual([clean, clean])
+  })
 
   it('clears the metadata flags of a WebP header once its chunks are gone', async () => {
     const dirty = await canvas()
@@ -198,6 +297,22 @@ describe('check-image-metadata command', () => {
     await run('node', [SCRIPT, '--strip'], { cwd: root })
     expect(findMetadata(await readFile(favicon), '.png')).toEqual([])
     await expect(run('node', [SCRIPT], { cwd: root })).resolves.toBeDefined()
+  })
+
+  it('reads the icon files of the directory', async () => {
+    const { root } = await publicFixture()
+    await mkdir(path.join(root, 'out'))
+    await writeFile(
+      path.join(root, 'out', 'favicon.ico'),
+      icoOf([await pngWithText('tEXt')]),
+    )
+
+    const refused = await run('node', [SCRIPT, 'out'], { cwd: root }).catch(
+      (error) => error,
+    )
+
+    expect(refused.code).toBe(1)
+    expect(refused.stderr).toContain('out/favicon.ico - PNG tEXt chunk')
   })
 
   it('strips the directory it is given and leaves public/ alone', async () => {

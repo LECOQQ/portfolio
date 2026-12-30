@@ -23,25 +23,41 @@ type DecisionsCarouselProps = {
 }
 
 /**
- * A terminal drawn in HTML for a decision no screenshot shows: a window on a
- * coloured backdrop, as the screenshots are framed. A line that starts with
+ * A terminal drawn in HTML for a decision no screenshot shows: a window on
+ * the project's backdrop, as the screenshots are framed. A line that starts with
  * `$ ` is a command, with its prompt in the accent colour; `#` starts a
- * comment; any other line is printed as it is. The text stays real text,
+ * comment; any other line is printed as it is. On a phone, where the lines
+ * wrap, the window grows with them. The text stays real text,
  * read by a screen reader and sharp at every size.
  */
 function TerminalVisual({
   lines,
+  backdrop,
   className = '',
 }: {
   lines: readonly string[]
+  /** A decorative picture behind the window; a plain gradient without it. */
+  backdrop?: string | undefined
   className?: string
 }) {
   return (
     <div
-      className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(120%_120%_at_0%_0%,#2f6f5e_0%,#1f3f5c_55%,#2b2f6b_100%)] p-[6%] ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(120%_120%_at_0%_0%,#2f6f5e_0%,#1f3f5c_55%,#2b2f6b_100%)] p-[6%] sm:aspect-video ${className}`}
     >
-      <div className="flex size-full flex-col overflow-hidden rounded-xl bg-[#121212] shadow-[0_24px_60px_rgb(0_0_0/0.45)] ring-1 ring-white/10">
-        <div aria-hidden="true" className="flex gap-1.5 px-3.5 py-2.5">
+      {backdrop ? (
+        <Image
+          src={backdrop}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          className="object-cover"
+        />
+      ) : null}
+      <div className="relative flex w-full flex-col overflow-hidden rounded-xl bg-[#0d131b] shadow-[0_24px_60px_rgb(0_0_0/0.45)] ring-1 ring-white/10 sm:h-full">
+        <div
+          aria-hidden="true"
+          className="mb-2.5 flex gap-1.5 bg-[#3b393c] px-3.5 py-2"
+        >
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
@@ -50,7 +66,7 @@ function TerminalVisual({
           {lines.map((line, index) => (
             <span
               key={`${index}-${line}`}
-              className="block whitespace-pre-wrap"
+              className="block min-h-[1lh] whitespace-pre-wrap"
             >
               {line.startsWith('$ ') ? (
                 <>
@@ -165,6 +181,7 @@ export function DecisionsCarousel({
               ) : decision.terminal ? (
                 <TerminalVisual
                   lines={decision.terminal}
+                  backdrop={decision.terminalBackdrop}
                   className="lg:col-span-7"
                 />
               ) : decision.visual?.kind === 'agents' ? (

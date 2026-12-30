@@ -7,7 +7,7 @@ publishedAt: '2026-08-24'
 tags: ['qBittorrent', 'python', 'cli', 'tui', 'homelab']
 type: 'field-report'
 cover: '/images/blog/one-torrent-is-fine-fifty-is-too-many/qbit-ops-on-a-laptop.webp'
-coverAlt: 'The qbit-ops TUI open on a laptop: transfers, trackers and session state.'
+coverAlt: 'The qbit-ops TUI open on a laptop: a globe lit by the countries of the peers, the speeds and the state of the library.'
 ---
 
 Peer-to-peer file sharing has been around for decades, and one protocol won out over all the others: [BitTorrent](https://en.wikipedia.org/wiki/BitTorrent). Open-source communities have always used it to distribute what no single server could carry - and every self-respecting homelab ends up hosting a piece of it.
@@ -60,6 +60,27 @@ The smarter among us then figure they can write - or find online - a script that
 
 After yet another twist in the French scene, I had to run a tracker replacement. The intent was to add the successor of a dying tracker so that service would carry on smoothly. The result of the script I wrote at 1:30 in the morning? The old tracker fully replaced by the new one, across the whole selection, passkey included.
 
+<TrackerWires
+  panels={[
+    {
+      title: 'What I wanted',
+      old: 'live',
+      next: 'live',
+      note: 'Each torrent keeps its tracker and gains the new one.',
+    },
+    {
+      title: 'What my script did',
+      old: 'cut',
+      next: 'live',
+      note: 'The new one is there. The old tracker and its passkey are gone.',
+    },
+  ]}
+  oldLabel="on its way out"
+  nextLabel="the new one"
+  alt="Two drawings side by side. On the left, seven torrents linked to two trackers. On the right, the same torrents linked to the new tracker only, the wires to the old one are cut."
+  description="Adding or replacing: the difference, seen from the torrents."
+/>
+
 So there I was, in the middle of the night, having to recover the old passkey, then rebuild by hand, torrent by torrent, what had been overwritten in a second.
 Nothing was permanently lost - apart from the time spent - but nothing had warned me, nothing had protected me. And that is when I realised there was a problem to solve for the next times I would need it.
 
@@ -99,6 +120,15 @@ with_data False
 status    PREVIEW (dry-run)`}
 />
 
+<SelectionField
+  total={1200}
+  selected={380}
+  totalLabel="1,200 torrents, one dot each"
+  selectedLabel="380 picked by the three filters"
+  alt="A grid of 1,200 dots, one per torrent, 380 of them lit."
+  description="What the preview counts, drawn to scale: nothing has moved yet."
+/>
+
 What we see here is a bulk deletion: nothing is deleted.
 You read `380`, you decide whether that number looks like what you expected by asking for the selection, and **it is exactly that sample** qbit-ops
 will run on when you add `--no-dry-run`. Not a new analysis,
@@ -112,6 +142,36 @@ can act on a set different from the one it showed you. Here you are looking plai
 The lesson from my misadventure comes down to a distinction the web interface
 does not make, and that most scripts do not make either: **adding a tracker
 does not mean replacing a tracker.**
+
+<TrackerWires
+  panels={[
+    {
+      title: 'add-if-present',
+      command: true,
+      old: 'live',
+      next: 'live',
+      note: 'The new one is added next to the old one.',
+    },
+    {
+      title: 'replace',
+      command: true,
+      old: 'cut',
+      next: 'live',
+      note: 'The new one takes the place of the old one.',
+    },
+    {
+      title: 'remove',
+      command: true,
+      old: 'cut',
+      next: 'none',
+      note: 'The old one goes, with nothing after it.',
+    },
+  ]}
+  oldLabel="old"
+  nextLabel="new"
+  alt="Three drawings: with add-if-present, the torrents are linked to both trackers; with replace, to the new one only; with remove, the old one is cut and nothing replaces it."
+  description="Three commands, three wirings."
+/>
 
 They are two different commands, carrying two different names, because mixing
 them up costs a passkey - and the time spent restoring it torrent after torrent (which is not nothing!).
@@ -167,7 +227,10 @@ That asymmetry is exactly what my misadventure cost me. Reading it before
 applying, rather than discovering it afterwards, is all I was asking of a
 tool.
 
-And to remove a tracker for good, no secret is needed at all:
+And if only your passkey changed, one command
+[replaces it on every torrent](https://lecoqq.github.io/qbit-ops/recipes/change-passkey/).
+
+Finally, to remove a tracker for good, no secret is needed at all:
 
 <Terminal
   command={`qbit-ops trackers remove --tracker "torrent.ubuntu.com"`}
@@ -180,6 +243,14 @@ status          PREVIEW (dry-run)`}
 />
 
 And that is it!
+
+<ScreenFigure
+  src="/images/projects/qbit-ops/tracker-silent.avif"
+  alt="The Trackers page of qbit-ops: eight trackers, and the detail of the one that no longer answers its seven torrents."
+  description="Today the interface shows it on its own: the silent tracker, its torrents, and the way to replace it."
+  width={1920}
+  height={1290}
+/>
 
 ## But trackers were not the only problem...
 
